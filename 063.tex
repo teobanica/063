@@ -1,0 +1,1975 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\definecolor{strand}{HTML}{075DAB}
+\definecolor{operation}{HTML}{CC4109}
+\definecolor{pair}{HTML}{007669}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\newtheorem*{mainq}{Question}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Some remarks on hyperfinite subfactors}
+\author{Teo 2.1 and Astra 6.3}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the planar algebras of subfactors of the hyperfinite factor $R$ by comparing closed diagrams of their positive even categories with those obtained from sequences of finite unitary matrices with entries in $\mathbb Q+i\mathbb Q$. Thus realizability depends only on the even category up to unitary tensor equivalence. We obtain a criterion for minimal quantum group actions with hyperfinite fixed points. The Jones index is recovered by minimizing over rank one projections, with an obstruction to uniform approximation by matrix expectations at noninteger index. We obtain hyperfinite realizations by taking limits and intersections of commuting square planar algebras in a common graph. A diagonal planar algebra admits a realization by commuting squares with a bounded number of matrix summands precisely when the group is hyperlinear. At index $9$ we obtain a continuum of planar algebras admitting no such approximation.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Let $R$ be the hyperfinite ${\rm II_1}$-factor. A well-known question of Connes, recorded by Jones in \cite{index}, is to determine the indices of the irreducible subfactors of $R$
+\[
+ N=[R:Q],\qquad Q\subset R,\quad Q'\cap R=\mathbb C.
+\]
+Along the same lines we have as well the question, also informally called ``Connes question'', or ``Main question'', of finding the possible standard invariants of the subfactors of $R$. In the planar algebra language of Jones \cite{plan} the question is as follows.
+
+\begin{mainq}
+Which subfactor planar algebras $P$ arise from finite index subfactors $Q\subset R$?
+\end{mainq}
+
+Many things can be said about this, and here is our main result. Take the positive even category of $P$, obtained from rectangles with pairs of strings by taking sums and subobjects. Choose any generator $Y$ by tensor powers and denote by $t$ its dimension for the right closure. For instance we can use one pair of strings, of right dimension $t=N$. Form the Hilbert spaces
+\[
+ V_{rs}=Hom(Y^{\otimes r},Y^{\otimes s}),\qquad \langle x,y\rangle=Tr(y^*x),\qquad r,s\geq0.
+\]
+Here $Tr$ is given by closing on the right. We have 2 kinds of vertices, given by composition and tensor product. Write $\mathcal D(Y)$ for the values of all closed diagrams made with these vertices and their conjugates, pairing legs of the same label by the scalar product. A circle labelled $(r,s)$ has value $\dim V_{rs}$.
+
+Use the dyadic matrices $D_n=M_2(\mathbb C)^{\otimes n}$, included by $x\to x\otimes1$, with $D=\bigcup_n D_n$, $H=L^2(D,tr)$ and $R=D''$ on $H$. For integral $t$ choose finite unitaries $U_j$ acting on a matrix leg of size $t$ and on sites $j,\ldots,k_j$ of $D$. Put
+\[
+ V_n=U_1\ldots U_n,\qquad \rho_U(x)=V_n(1\otimes x)V_n^*,\qquad x\in D_n.
+\]
+Compute the same diagrams $\mathcal D(U)$ using all intertwiners between powers of the bimodule $H^t$ with left action $\rho_U$ and ordinary right action.
+
+For arbitrary $t$ put $b=\lceil t\rceil$ and take in $M_b(D_j)$ the diagonal projection $e_j$ onto the first $\lfloor 2^jt\rfloor$ coordinates. Put $e_{-1}=0$ and $e=\sup_j e_j$. On $eH^b$ replace $1\otimes x$ by the direct sum $\varphi(x)$ of the copies of $x$ acting after site $j$ on $(e_j-e_{j-1})H^b$, for $j\geq0$. Take $U_j$ unitary in $e_{j-1}M_b(D_{k_j})e_{j-1}$, with $k_j\geq 2j$, commuting with $\varphi(D_{j-1})$, and extend it by the identity on $e-e_{j-1}$.
+
+\begin{introthm}
+A subfactor planar algebra $P$ appears as the planar algebra of a finite index subfactor $Q\subset R$ if and only if, for one or equivalently any generator $Y$ of its positive even category,
+\[
+ \mathcal D(Y)=\mathcal D(U)
+\]
+for a sequence of finite unitaries as above with entries in $\mathbb Q+i\mathbb Q$.
+\end{introthm}
+
+Thus we can forget the distinguished multiplication and unit of the planar algebra. A single sequence works for all the diagrams. The scalar tests involve ordered limits, with no assertion of a finite decision procedure. In particular realizability depends only on the even category up to unitary tensor equivalence. The reconstruction uses the $Q$-systems of Longo \cite{longo}. For amenable tensor categories Hayashi and Yamagami \cite{hy} constructed realizations by bimodules over $R$. In the general case we can adjust the traces of a given realization.
+
+More precisely, if $P$ occurs in $R$, so does $\widetilde P$ whenever we have a fully faithful unitary tensor functor $\mathcal C_{\widetilde P}\to\mathcal C_P$ between positive even categories. There is no condition on the indices or on the preservation of the right traces. Using intrinsic dimensions we give a family of reducible nonextremal examples with the same permutation matrices at every index in $(4,\infty)$.
+
+For $Q\subset R$ we can also recover $P$ from the orthogonal projection $p=E_Q$ onto $L^2(Q)$. Its compressions $p_n$ to $D_n$ give in particular the index, by the formula
+\[
+ \frac1N=\lim_{n\to\infty}\min_{\|\xi\|=1}
+ \langle p_n(\xi\xi^*)\xi,\xi\rangle .
+\]
+For a matrix expectation the minimum is always the reciprocal of an integer. At noninteger index this gives a uniform separation in ordinary operator norm between the large compressions $p_n$ and all trace preserving conditional expectations on $D_n$.
+
+We next look at finite dimensional commuting squares. We use the nondegenerate Markov squares of Nicoara \cite{nico}, with upper horizontal graph $\Gamma$ and both vertical graphs connected, and vertical index greater than $1$. A marking identifies the vertices and fixes orthonormal edge bases. The embeddings of Bisch and C\'aceres \cite{bc} then give planar subalgebras of the graph planar algebra $P_\Gamma$. Convergence means convergence of the box subspaces in every degree and shading.
+
+\begin{introthm}
+A limit in $P_\Gamma$ of marked planar algebras of such commuting squares is realized by a subfactor $Q\subset R$ of index $N=\|\Gamma\|^2$.
+\end{introthm}
+
+Nicoara \cite{nico} realized finite intersections by a single commuting square. He obtained the same conclusion for intersections of finite depth, and gave examples showing the limitation of the single square construction. We allow the square to change.
+
+The block condition for a subfactor planar subalgebra $P\subset P_\Gamma$ is as follows. Start with any marked row $A_0\subset A_1$ of graph $\Gamma$. We ask for finite blocks of nondegenerate commuting squares ending in a marked row $B_0\subset B_1$ of the same graph. The dimensions of both final algebras must tend to infinity and their central weights to the squares of the normalized Perron--Frobenius coordinates.
+
+In the horizontal Jones towers, for each degree $k$ and shading $i=0,1$, the $2$ copies of a box of $P$ in $A_i'\cap A_{i+k}$ and $B_i'\cap B_{i+k}$ must approach each other in $2$-norm. Averaging the unit ball of $A_{i+k}$ by conjugation with the unitaries of $B_i$ must bring it arbitrarily close in $2$-norm to the unit ball of the corresponding box space of $P$ in the first row.
+
+\begin{introthm}
+The class given by the block condition in a fixed $P_\Gamma$ is closed under limits and arbitrary nonempty intersections. All its members have hyperfinite realizations. In particular this holds for nonempty intersections of limits of marked commuting square planar algebras.
+\end{introthm}
+
+For the graph with $2$ vertices joined by $d$ edges, a group $G$ generated by $g_0=1,g_1,\ldots,g_{d-1}$ gives a marked diagonal planar algebra $P(G)$ of index $N=d^2$. For instance the matrix unit $E_{\alpha\beta}$ belongs to its positive $k$-box precisely when the alternating products $g_{i_1}g_{i_2}^{-1}g_{i_3}\ldots$ associated to the words $\alpha,\beta$ of length $k$ agree.
+
+\begin{introthm}
+In the given graph coordinates the $2$ conditions in each row are equivalent.
+\begin{center}
+\normalfont
+\begin{tabular}{@{}l@{\quad}|@{\quad}l@{}}
+ \textbf{Planar algebra} $P(G)$ & \textbf{Group} $G$\\[2pt]
+ \hline
+ \rule{0pt}{11pt}One commuting square & Embedding into some $U_l$\\
+ Intersection of commuting square planar algebras & Residual finiteness\\
+ Limit of commuting square planar algebras & Limit of finite marked groups\\
+ Block condition & Hyperlinearity
+\end{tabular}
+\end{center}
+All groups are marked by the given list of generators.
+\end{introthm}
+
+For convergence of marked groups, each word must eventually be trivial or nontrivial according to its value in the limit group. For hyperlinearity we replace the generators by sequences of unitary matrices, with normalized traces of these words tending respectively to $1$ and $0$.
+
+We give examples separating all $4$ conditions at index $9$. The last equivalence leads back to the projection $p$ and to a question of Pimsner and Popa \cite{pp}. Can one exhaust the upper factor by finite dimensional algebras $B_n$ with $E_Q(B_n)\subset B_n$? For a bounded number of matrix summands we obtain the following result, allowing an error in operator norm.
+
+\begin{introthm}
+For the diagonal planar algebra $P(G)$ the following are equivalent.
+\begin{enumerate}
+\item $G$ is hyperlinear.
+\item $P(G)$ satisfies the block condition in some finite connected graph, up to planar isomorphism.
+\item Some realization $Q\subset R$ admits an increasing exhaustion by full matrix algebras $B_n$ with $E_Q(B_n)\subset B_n$.
+\item Some realization admits an increasing finite dimensional exhaustion $B_n$ with
+\[
+ \sup_n\dim Z(B_n)<\infty,\qquad \|E_{B_n}E_Q|_{B_n}-S_n\|\to0
+\]
+for trace preserving conditional expectations $S_n$ on $B_n$.
+\end{enumerate}
+\end{introthm}
+
+If we require the algebras $B_n$ in the last $2$ conditions to form a subsequence of the dyadic chain $D_n$, we must ask in addition that $d$ be a power of $2$. For an application we use the existence of a countable non-hyperlinear group, recently announced by Alekseev, Liu and Thom \cite{alt}, using a construction of Thom \cite{thom}. We obtain a continuum of nonisomorphic planar algebras realized in $R$ at index $9$ for which no finite graph works. All the diagonal examples have hyperfinite realizations by outer actions. The point here is which approximations are possible for a given planar algebra, allowing the realization itself to vary.
+
+\medskip
+
+{\em Motivation.} This paper was motivated by our recent revival of the fixed point subfactor theory \cite{new,integer}. At integer index every subfactor is a fixed point subfactor. Thus we are led to the problem of constructing actions with hyperfinite fixed points, as in \cite{bern,hyper}, with the additional requirement of prescribing the standard invariant. Before embarking on a systematic study of the above questions using quantum groups, we thought it would be interesting to see how far one can get with classical operator algebra methods. This is the purpose of the present paper.
+
+\medskip
+
+The paper is organized as follows. In Sections 1--2 we recover the planar algebra from the projection onto $L^2(Q)$. In Sections 3--4 we pass to the even category and prove Theorem A using finite unitary matrices. Section 5 deals with finite tests for the projection, and Sections 6--7 with the index and the original question of Connes. In Sections 8--10 we use path coordinates to join blocks of commuting squares and prove Theorems B and C. Averaging over the last row allows us to exclude extra relative commutants. In Section 11 we prove Theorem D for diagonal planar algebras. In Section 12 we prove Theorem E by relating uniform approximation of the conditional expectation to hyperlinearity of the group.
+
+\medskip
+
+{\em Acknowledgements}. We would like to thank Claude for a useful report on this paper.
+
+\section{A projection on the matrices}
+
+The original index $N=[B:A]$ of Jones \cite{index} can be read from the projection of $L^2(B)$ onto $L^2(A)$ for a subfactor $A\subset B$. When the upper factor is the hyperfinite ${\rm II_1}$-factor $R$, we can write this projection as a single infinite matrix. The issue is to read the planar operations and the fullness of the box spaces from this matrix as well.
+
+Given a subfactor planar algebra $P$ of index $N$, we ask whether there exists a finite index subfactor
+\[
+ Q\subset R,\qquad [R:Q]=N
+\]
+having $P$ as planar algebra. We will then say that $P$ occurs in $R$. For spherical $P$ we ask for an extremal inclusion.
+
+We use normalized traces and scalar products linear at left, $\langle x,y\rangle=\tau(y^*x)$. Consider the increasing sequence of matrix algebras
+\[
+ D_0=\mathbb C,\qquad D_n=M_2(\mathbb C)^{\otimes n},\qquad
+ D_n\subset D_{n+1},\quad x\to x\otimes1.
+\]
+The normalized matrix traces agree on the overlaps and give a trace $\tau$ on the union. We put
+\[
+ D=\bigcup_{n\geq0} D_n,\qquad H=L^2(D,\tau),\qquad R=D''\subset B(H),
+\]
+with $D$ acting by left multiplication. Thus $H=L^2(R,\tau)$ and $D$ is the algebra of matrices acting on finitely many sites.
+
+We denote by $E_n:R\to D_n$ the trace preserving conditional expectation, also viewed as the orthogonal projection of $H$ onto $D_n$. For $m\geq n$ its restriction to $D_m=D_n\otimes D_{m-n}$ is given by
+\[
+ E_n(x\otimes y)=\tau(y)x .
+\]
+In particular $E_n(x)\to x$ in $2$-norm for every $x\in R$, with $\|E_n(x)\|\leq\|x\|$. The closed operator norm unit ball of a space $V$ is denoted by $V_1$.
+
+For a von Neumann subalgebra $Q\subset R$ we use the same convention for $E_Q$, the projection of $H$ onto $L^2(Q)$. We first explain how to recognize these projections from their compressions to the $D_n$.
+
+\begin{lem}\label{expect}
+Let $p$ be an orthogonal projection on $H$ with $p1=1$. If $p_n=E_np|_{D_n}$ is completely positive for every $n$, there is a von Neumann subalgebra $Q\subset R$ such that $p=E_Q$ on $R$. Conversely every such expectation gives a projection with these properties.
+\end{lem}
+
+\begin{proof}
+For $x\in R$ we have $p_n E_n(x)\to p(x)$ in $2$-norm. These approximations are unital completely positive contractions, so the limit belongs to $R$ and gives a unital completely positive map, by applying the same argument to matrices. It preserves the trace since $p1=1$ and $p=p^*$. Hence it is normal. If $p(x)=x$, the Schwarz inequality gives $p(x^*x)\geq x^*x$, with equality by faithfulness of the trace. The same holds for $xx^*$. Thus each fixed element belongs to the multiplicative domain. Idempotence now gives the assertion, with $Q$ the fixed algebra. The converse follows by compression.
+\end{proof}
+
+All operations with $p$ on bounded inputs can therefore be performed by taking limits of operations on matrices. In particular, for $c\geq1$,
+\[
+ c p_n-id_{D_n}\text{ completely positive for all }n
+ \quad\Longleftrightarrow\quad
+ c E_Q-id_R\text{ completely positive}.
+\]
+Indeed use $c p_n E_n-E_n$ and pass to the limit at each matrix level. We recall the relation with the Pimsner--Popa inequality \cite{pp} and the completely positive version studied by Frank and Kirchberg \cite{fk}.
+
+For diffuse factors the result follows also by applying the Pimsner--Popa inequality to $M_q(Q)\subset M_q(R)$, which has the same index for every $q$. We include the basis argument for later use.
+
+\begin{prop}\label{indexcp}
+If $Q$ is a factor, the least such $c$, allowing infinity, is $N=[R:Q]$.
+\end{prop}
+
+\begin{proof}
+A finite bound implies $E_Q(x)\geq c^{-1}x$ for $x\geq0$. The factor $Q$ must be diffuse. In fact for a finite dimensional $Q$, the expectations of projections of trace tending to zero tend to zero in norm. We now have $[R:Q]\leq c$ by Pimsner and Popa \cite{pp}.
+
+Conversely put $N=[R:Q]<\infty$ and take a finite right basis $b_i$ with $\sum_i b_i e_Q b_i^*=1$ in the basic construction. Such a basis is obtained by splitting $1$ into projections subequivalent to $e_Q$ and using the pull-down formula of \cite{pp}. Applying the expectation onto $R$ gives $\sum_i b_i b_i^*=N\,1$. For any finite family $x_j\in R$, put $X_{ij}=E_Q(b_i^*x_j)$ and $b=(b_1,\ldots,b_q)$. Then
+\[
+ [x_j^*x_k]=X^*b^*bX\ \leq\ N X^*X=N[E_Q(x_j^*x_k)].
+\]
+We used $x_j=\sum_i b_iX_{ij}$ for the first and last equalities. Summing such Gram matrices proves complete positivity.
+\end{proof}
+
+For the projection criterion fix a planar algebra $P$ of index $N$ and let $p$ be an orthogonal projection fixing $1$ with $N p_n-id_{D_n}$ completely positive for every $n$. At this point $N$ is only an upper bound for $[R:Q]$ when $Q$ is a factor. We describe the Hilbert spaces without a choice of basis for the inclusion.
+
+\begin{defn}\label{spaces}
+Put $H_0=pH$. For $r\geq1$ let $H_r$ be the separated completion of $D^{\otimes r}$ with scalar product
+\[
+ a_0=1,\qquad a_j=p(y_j^*a_{j-1}x_j),\qquad
+ \langle x_1\otimes\ldots\otimes x_r,y_1\otimes\ldots\otimes y_r\rangle_p
+ =\tau(a_r).
+\]
+On each $H_r$ we take $Z_r(p)$ to be the joint kernel of left minus right multiplication by $p(a)$, for $a\in D$. On a tensor these multiplications act at the $2$ ends.
+\end{defn}
+
+By Lemma \ref{expect} the formula is the relative tensor product over $Q$. Positivity also follows by applying complete positivity to the successive matrices of coefficients $a_j$. We can use arbitrary letters of $R$. Indeed for products of bounded letters the tensor norm is bounded by the $2$-norm of any one letter times the operator norms of the others. This follows by using the operator norm bound up to the chosen letter and the trace bound afterwards. Approximating each letter by its expectations onto $D_n$ proves density. The end actions are normal and $p(D)$ is strongly dense on bounded sets in $Q$, so
+\[
+ H_r=L^2(R)^{\otimes_Q r},\qquad Z_r(p)=H_r^Q.
+\]
+Here the superscript means central vectors. In particular $Z_0(p)=L^2(Z(Q))$, and a scalar zero box forces factoriality.
+
+For a subfactor of index $1<N<\infty$, Pinzari and Roberts \cite{pr} realize $Z_r(E_Q)$ as the spectral space of $u^{\otimes r}$ for an ergodic $S_\mu U(2)$-action, with $u$ fundamental, $-1\leq\mu<0$ and $N=|\mu+\mu^{-1}|$.
+
+\section{Reading the pictures}
+
+We put the marked interval on the left and draw the $2r$ strings of a positive box pointing up, grouped into $r$ pairs. We call this a column of length $r$. Its scalar product is given by reflection and gluing, with the value of a closed circle equal to $\sqrt N$. Thus we use the unnormalized closure in this section. The 2 ways of capping consecutive strings give annular tangles in the sense of Jones \cite{annular}.
+
+\begin{defn}\label{column}
+On columns we use insertion of a column into any gap between pairs, including the $2$ ends, reflection in a vertical line with adjoint on labels, and the following $2$ caps with the indicated normalizations.
+\[
+ \begin{array}{c@{\qquad\qquad\qquad}c}
+ N^{-1/4}\,
+ \begin{picture}(80,32)(0,-7)\thicklines\color{strand}
+ \put(7,1){\line(0,1){22}}\put(19,1){\line(0,1){22}}
+ \put(61,1){\line(0,1){22}}\put(73,1){\line(0,1){22}}
+ \color{operation}\put(34,1){\line(0,1){9}}\put(46,1){\line(0,1){9}}
+ \qbezier(34,10)(34,21)(40,21)\qbezier(40,21)(46,21)(46,10)
+ \color{pair}\put(5,-3){\line(1,0){16}}\put(32,-3){\line(1,0){16}}\put(59,-3){\line(1,0){16}}
+ \end{picture}
+ &
+ N^{1/4}\,
+ \begin{picture}(56,32)(0,-7)\thicklines\color{strand}
+ \put(7,1){\line(0,1){22}}\put(49,1){\line(0,1){22}}
+ \color{operation}\put(19,1){\line(0,1){9}}\put(37,1){\line(0,1){9}}
+ \qbezier(19,10)(19,21)(28,21)\qbezier(28,21)(37,21)(37,10)
+ \color{pair}\put(5,-3){\line(1,0){16}}\put(35,-3){\line(1,0){16}}
+ \end{picture}\\
+ \eta^*&m
+ \end{array}
+\]
+The short bars indicate pairs. The first cap closes a pair and the second joins consecutive pairs by closing their $2$ inner strings.
+\end{defn}
+
+We use the following operations on $Z_r(p)$.
+
+\begin{enumerate}
+\item A central vector $\xi\in H_s$ gives a map $H_0\to H_s$, $a\to a\xi$. Insert this map at the required gap, using $H_j\otimes_Q H_0\otimes_Q H_{r-j}=H_r$.
+\item Reflection takes $x_1\otimes\ldots\otimes x_r$ to $x_r^*\otimes\ldots\otimes x_1^*$.
+\item The first cap replaces $x_j$ by $p(x_j)$, absorbing this letter in its neighbor over $Q$. The second replaces $x_j\otimes x_{j+1}$ by $x_jx_{j+1}$.
+\end{enumerate}
+
+We only need insertion when $Z_0(p)=\mathbb C$. In this case $Q$ is a factor. The normal positive functional $a\to\langle a\xi,\xi\rangle$ on $Q$ is tracial by centrality, so the map in part 1 has norm $\|\xi\|$. Reflection is antiunitary by the trace identity $\tau(p(x)y)=\tau(xp(y))$, used successively. The 2 caps are $\eta^*$ and $m$, where
+\[
+ \eta:L^2(Q)\to L^2(R),\quad a\to a,\qquad
+ m:H_2\to H_1,\quad x\otimes y\to xy.
+\]
+The bound $\|m\|\leq\sqrt N$ follows immediately from the Gram inequality in Proposition \ref{indexcp}. Both caps and their adjoints are bimodule maps, and thus restrict to central vectors, also with extra pairs on either side.
+
+\begin{lem}\label{fork}
+For a subfactor $Q\subset R$ of finite index $N=[R:Q]$ we have $mm^*=N\,id$ on $H_1$. In particular the norm of the second cap on the central vectors in $H_2$ is $\sqrt N$.
+\end{lem}
+
+\begin{proof}
+With the right basis of Proposition \ref{indexcp}, the scalar product of Definition \ref{spaces} gives
+\[
+ m^*(z)=\sum_i b_i\otimes b_i^*z,\qquad mm^*(z)=\sum_i b_i b_i^*z.
+\]
+Apply this to $z=1\in Z_1(p)$. Since $m^*(1)$ is central the norm is attained on central vectors.
+\end{proof}
+
+We explain why these particular pictures suffice. This point will allow us to test the planar algebra by scalar products only.
+
+\begin{prop}\label{recognize}
+For a subfactor $Q\subset R$ of finite index $N$ the positive columns of its canonical planar algebra $P$ are the spaces $Z_r(E_Q)$ with the above operations. Unitary identifications on columns respecting the empty diagram and the operations of Definition \ref{column} identify the whole planar algebras.
+\end{prop}
+
+\begin{proof}
+Use the bimodule description of Jones \cite{plan} and Jones and Penneys \cite{jp}. A pair of strings represents $X={}_Q L^2(R)_Q$, obtained by tensoring ${}_Q L^2(R)_R$ with its conjugate over $R$. A column is a bimodule map from $L^2(Q)$ to $X^{\otimes_Q r}$, evaluated at $1$. The argument with the tracial functional above gives the inverse and the isometry for the unnormalized closure.
+
+The cup into one pair is $N^{1/4}\,\eta$, and the cap joining 2 pairs is $N^{-1/4}m$. Indeed the corresponding maps on the 2 sides are $a\to N^{1/4}\,a$ and $x\otimes y\to N^{-1/4}xy$. The conjugate equations follow from the unit identities and their adjoints, and the 2 circles have value $\sqrt N$ by Lemma \ref{fork}. These are the trace expectation and basic construction normalizations. Insertion is tensoring a morphism with identities on both sides. Reflection on a pair is $x\to x^*$ and reverses the order on products.
+
+For the converse, bending $r$ input pairs to the left turns a rectangle with $r$ input and $s$ output pairs into a column of length $r+s$. The evaluation of 2 adjacent pairs against one another is $\eta^*m$, and the coevaluation is $m^*\eta$. Thus a rectangle can be applied to any $r$ consecutive pairs by inserting its bent column immediately to their right and making $r$ nested evaluations. This recovers composition and tensor product. Reflection, followed by bending, gives adjoints. The cups are the adjoints of the caps for the closure scalar products.
+
+To see the generation directly, draw all the input boxes as columns, with their points at the top. Slice the picture horizontally, with one critical point or one input per slice. The strings at a regular level occur in pairs, starting from the left exterior region. Each positive input is inserted after an even number of strings, by the shading. Each local maximum or minimum gives one of the 2 caps or its adjoint, according to parity. This recovers every tangle with positive inputs and output.
+
+The negative $k$-box embeds into the positive $(k+1)$-box by adding a string on the left. Closing this string on the left and dividing by $\sqrt N$ is a left inverse. The composite in the opposite order is a tangle on positive boxes and hence determines the image. This also recovers the tangles with negative inputs, by inserting these splittings, as in the uniqueness theorem of Jones and Penneys \cite{jp}.
+\end{proof}
+
+We can now give our first criterion.
+
+\begin{thm}\label{projection}
+A subfactor planar algebra $P$ of index $N$ occurs in $R$ if and only if
+\[
+ P_{r+}\simeq Z_r(p)\qquad(r\geq0)
+\]
+unitarily, respecting the empty diagram, insertion, reflection and caps, for one orthogonal projection $p$ on $H$ fixing $1$ with $N p_n-id_{D_n}$ completely positive for every $n$.
+\end{thm}
+
+\begin{proof}
+A realization gives the required projection by identifying the upper factor with the weak closure of $D$ and taking $p=E_Q$. Conversely the empty box gives a factor $Q$ by Section 1. Its index is at most $N$ by Proposition \ref{indexcp}. In $P$ the second normalized cap times its adjoint is $N$ times the identity, by removal of a circle. Lemma \ref{fork} gives $[R:Q]=N$. Proposition \ref{recognize} identifies the standard invariant. When $P$ is spherical, the 2 closures give the same normalized trace on $Q^\prime\cap R$. These are the left and right traces of the inclusion, so the realization is extremal.
+\end{proof}
+
+The argument also works for the canonical rigid planar algebra of a possibly nonextremal subfactor, keeping the specified right closure and the corresponding left cap. In this case we use the bimodule duality of the trace expectation throughout.
+
+There is a useful rectangular version of Theorem \ref{projection}. Denote by $P(r,s)$ the space of rectangles with $2r$ lower and $2s$ upper points, with the exterior shading of a positive column. In particular $P(0,s)=P_{s+}$. Write $\lambda_r,\rho_r$ for the left and right actions of $Q$ on $H_r$.
+
+\begin{cor}\label{rect}
+In Theorem \ref{projection} one can equivalently require identifications
+\[
+ P(r,s)\simeq
+ \{T\in B(H_r,H_s)\mid T \lambda_r(a)=\lambda_s(a)T,\ T \rho_r(a)=\rho_s(a)T,\ a\in p(D)\}
+\]
+preserving identities, composition, tensor product, adjoints and the $2$ marked maps $\eta,m$.
+\end{cor}
+
+\begin{proof}
+The space on the right is the space of $Q$-bimodule maps, by bounded strong density. Bending identifies it with $Z_{r+s}(p)$. Explicitly let $c_r:H_0\to H_{2r}$ be the $r$ nested cups for pairs, each given by $m^*\eta$. Send $T$ to
+\[
+ (1_{H_r}\otimes_Q T)c_r(1).
+\]
+The inverse inserts this column to the right of the input and uses $r$ nested caps $\eta^*m$. These maps are inverse by the conjugate equations. Thus a realization gives the rectangular identifications. Conversely, on taking $r=s=0$ we obtain factoriality, and on taking $r=0$ we get the columns. Their scalar products are given by $y^*x$ and their operations by tensoring, composing, bending and taking adjoints. Apply Theorem \ref{projection}.
+\end{proof}
+
+In particular the fullness requirement in the rectangular formulation is equality with a space of intertwiners. Specifying just the 2 marked maps without specifying the full spaces would leave open the possibility of additional intertwiners.
+
+\section{The even category}
+
+We now change the problem. In Corollary \ref{rect} we asked for a particular bimodule together with its unit and multiplication. We will be able to forget both maps, and even change the bimodule. We first keep track of the right dimensions, then show how to change them.
+
+Let $\mathcal C$ be the positive even category of $P$, of index $N$. We start with the rectangles $P(r,s)$ of Section 2, then take finite direct sums and ranges of projections. We denote the object given by one pair by $X$. Tensor products are horizontal juxtaposition and we suppress associativity identifications. We use the trace on endomorphisms given by closing on the right, with no division by the value of the circles. Thus
+\[
+ Tr_X(1)=N,\qquad Tr_{X^{\otimes r}}(1)=N^r.
+\]
+On sums we add the diagonal traces, and on a range we restrict the trace. In particular every object $Y$ has a specified dimension $t=Tr_Y(1)$. A generator will mean a nonzero object whose tensor powers of degrees $r\geq0$ generate by sums and subobjects.
+
+We use the category of $R$-$R$ bimodules of finite right dimension, with bounded bimodule maps. In right module coordinates such a bimodule is
+\[
+ K=eL^2(R)^b,\qquad \rho:R\to eM_b(R)e,
+\]
+where the normal unital homomorphism gives the left action. Right module maps are matrices in the corresponding corners over $R$. We use $Tr\otimes\tau$ on these matrices, with the ordinary matrix trace $Tr$, and call its restriction to bimodule endomorphisms the right trace. These conventions agree with right closure in a subfactor. Indeed on tensor powers of $L^2(B)$ for $A\subset B$ of index $N$ the right module endomorphism algebra is the corresponding odd algebra in the Jones tower. Its unnormalized module trace is the normalized tower trace times $N^r$, by the basis formula, as in Jones and Penneys \cite{jp}. For instance on $X$ the right closure of $T$ uses $m^*\eta$ and is $\sum_i\tau(b_i^*T(b_i))$ for a right basis $(b_i)$ with $m^*\eta(1)=\sum_i b_i\otimes b_i^*$.
+
+We recall the standard $Q$-system argument, see Longo \cite{longo} and Chen, Hern\'andez Palomares, Jones and Penneys \cite{qsys}. We include a proof to keep track of the traces, also when the first box is not scalar.
+
+\begin{thm}\label{transport}
+The planar algebra $P$ appears as the planar algebra of a finite index subfactor $Q\subset R$ if and only if its positive even category has a fully faithful unitary tensor functor into $R$-$R$ bimodules of finite right dimension preserving the right traces.
+\end{thm}
+
+\begin{proof}
+A realization gives the functor by Corollary \ref{rect}, identifying the lower factor with $R$ by hyperfiniteness. Conversely write $Q$ for the copy of $R$ on which the bimodules are defined, and transport the object $X$ and its maps $\eta,m$ by the functor. We reconstruct the upper algebra.
+
+Use right module coordinates $K=eL^2(Q)^b$ for the image of $X$. Write $K^0=eQ^b$ for the bounded columns and put $\xi=\eta(1)$. For $x\in K^0$ let
+\[
+ L_x(y)=m(x\otimes_Q y),\qquad B=\{L_x\mid x\in K^0\}\subset eM_b(Q)e.
+\]
+Indeed $y\to x\otimes_Q y$ is bounded with norm at most $\|x^*x\|^{1/2}$ and is right linear. The unit and associativity diagrams give $L_\xi=1$, $L_x\xi=x$, $L_{\eta(a)}=\rho(a)$ and $L_xL_y=L_{L_xy}$. To check adjoints use the Frobenius diagram
+\[
+ m^*m=(1\otimes m)(m^*\otimes1).
+\]
+Applying the adjoint of insertion of $x$ on the first leg gives $L_x^*m=m(L_x^*\otimes1)$. Inserting $\xi$ gives $L_x^*=L_{L_x^*\xi}$.
+
+The map $T\to L_{T\xi}$ on $eM_b(Q)e$ is a normal idempotent. In fact insertion of a bounded column $x$ has entries $\rho(x_i)$ in tensor coordinates, so all entries of this map are normal. Its range $B$ is therefore a von Neumann algebra. A central element of $B$ is a bimodule map $T$ on $K$ with
+\[
+ Tm=m(T\otimes1)=m(1\otimes T).
+\]
+By fullness these equations hold for the corresponding rectangle in $\mathcal C$. Their solution space is scalar. Indeed in any factor realization of $P$, available by Popa \cite{lattice} (see also \cite{amen,ps}), the equations say that $T$ commutes with left and right multiplication by the upper factor. Thus $B$ is a factor.
+
+The inclusion $Q\subset B$ has the normal expectation $E(T)=\eta^*T\eta$, identifying right module endomorphisms of $L^2(Q)$ with $Q$. The normalized trace on $B$ is $N^{-1}(Tr\otimes\tau)|_B$. On $Q'\cap B$ it agrees with $\tau E$. Indeed there $T$ is a bimodule map and the identity
+\[
+ N^{-1}Tr_X(T)=\eta^*T\eta
+\]
+is an identity of scalars for the corresponding left multiplications in the original category. Indeed for a bimodule map the condition for left multiplication is exactly $Tm=m(T\otimes1)$, by inserting the unit. This condition transports in both directions. In a factor realization such a map is left multiplication by an element of the first box, and the normalized module trace and the vector state at $1$ are both its upper trace. Now use preservation of the right trace. For $T\in B$ average $uTu^*$ over the unitaries of $D_n\subset Q$. Any weak cluster point commutes with every $D_j$, hence belongs to $Q'\cap B$. The 2 normal states are invariant under conjugation by $Q$, so they agree on $T$.
+
+Consequently $L_x\to x$ extends to a unitary $L^2(B)\to K$ taking the inclusion and multiplication to $\eta,m$. Thus $[B:Q]=\dim_Q K=N$. The upper factor is hyperfinite, since it is a von Neumann subalgebra with expectation in a finite amplification of $Q$, by Connes \cite{connes}. Identifying $B$ with $R$ gives $Q\subset R$ with planar algebra $P$ by fullness and Corollary \ref{rect}.
+\end{proof}
+
+We next remove the trace condition on the functor. This matters when comparing 2 planar algebras with the same even category and different closures. Following Longo and Roberts \cite{lr}, write $d(x)$ for the intrinsic dimension, given by the minimum of the products of the norms of the 2 coevaluations solving the conjugate equations. The intrinsic trace assigns weight $d(x)$ to a minimal projection with simple range $x$.
+
+\begin{lem}\label{adjusttrace}
+Suppose $\mathcal C$ has a fully faithful unitary tensor functor $F$ into bimodules over $R$ of finite right dimension. It then has such a functor realizing the prescribed right traces. It also has one realizing the intrinsic traces.
+\end{lem}
+
+\begin{proof}
+The bimodules in the image are dualizable, hence bifinite. For a simple $x$ put $r_F(x)=\dim_R F(x)$, using right dimension. We use the distortion grading of Bischoff, Charlesworth, Evington, Giorgetti and Penneys \cite{dist}. In our conventions
+\[
+ g_F(x)=r_F(x)/d(x),\qquad g_F(z)=g_F(x)g_F(y)\quad(z\subset x\otimes y)
+\]
+for simple $x,y,z$. Indeed full faithfulness identifies the intrinsic dimensions, and for a simple bimodule the product of left and right dimensions is the square of the intrinsic dimension. On decomposing $x\otimes y$ into simples $z$ with repetitions we have equality in Cauchy--Schwarz,
+\[
+ \left(\sum_z d(z)\right)^2
+ =\left(\sum_z r_F(z)\right)\left(\sum_z d(z)^2/r_F(z)\right),
+\]
+by multiplicativity of all 3 dimensions. Thus the ratios are constant on the summands, giving the formula by addition.
+
+Write $r(x)$ for the desired weights. For the prescribed right trace, $r(x)/d(x)$ satisfies the same formula by using any factor realization of $P$. For the intrinsic trace this ratio is $1$. Thus
+\[
+ a_x=r(x)/r_F(x),\qquad a_z=a_xa_y\quad(z\subset x\otimes y)
+\]
+defines a grading. The subgroup $\Lambda\subset\mathbb R_+^*$ generated by the $a_x$ is countable since every simple occurs in a power of $X$.
+
+Here is an explicit family of invertible bimodules with these dimensions and coherent products. Let $L$ be the rational linear span of $\Lambda$ in $\mathbb R$, acting by translations, and put
+\[
+ A=L^\infty(\mathbb R)\rtimes L,\qquad p=1_{[0,1]},\qquad B=pAp.
+\]
+With the trace from Lebesgue measure this is a hyperfinite ${\rm II}_\infty$-factor. Indeed the action is free and ergodic by density, and $L$ is abelian, giving injectivity and hence hyperfiniteness by Connes \cite{connes}. In particular $B\simeq R$. For $a\in\Lambda$ dilation gives automorphisms
+\[
+ \theta_a(f)(s)=f(s/a),\qquad \theta_a(u_h)=u_{ah},\qquad Tr_A\theta_a=aTr_A.
+\]
+Use the $B$-$B$ bimodule $J_a=\theta_a(p)L^2(A)p$ with left action through $\theta_a$. Its right dimension is $a$, by the corner trace formula. On bounded vectors the unitaries
+\[
+ J_a\otimes_B J_b\to J_{ab},\qquad x\otimes y\to\theta_b(x)y
+\]
+preserve the right inner products since $(\theta_b(x)y)^*\theta_b(x')y'=y^*\theta_b(x^*x')y'$. Their ranges are dense by full central support of $\theta_b(p)$. Associativity follows from $\theta_c\theta_b=\theta_{bc}$, with $J_1=L^2(B)$.
+
+On an object $Z$ homogeneous of degree $a$ take the exterior tensor product
+\[
+ \widetilde F(Z)=F(Z)\mathbin{\bar\otimes}J_a
+\]
+over $R\bar\otimes B\simeq R$, and use $F(T)\otimes1$ on maps of that degree. Extend by the direct sum over degrees. The products just constructed give the tensor structure, since relative tensor products commute with exterior tensor products. For bimodules $H,H'$ over $R$ the commutation theorem gives
+\[
+ Hom(H\bar\otimes J_a,H'\bar\otimes J_b)
+ =Hom(H,H')\bar\otimes Hom(J_a,J_b).
+\]
+Indeed apply the tensor product commutation theorem to the left and right actions on the direct sums and take the corresponding corners. The $J_a$ are invertible, hence simple, and distinguished by their right dimensions. Thus $Hom(J_a,J_b)$ is $\mathbb C$ for $a=b$ and zero otherwise. Since $F$ is fully faithful and different degrees have no morphisms between them, $\widetilde F$ is fully faithful. The new right dimensions are $r_F(x)a_x=r(x)$, which gives the required traces on all endomorphism algebras.
+\end{proof}
+
+We can now transfer realizations between planar algebras without comparing their traces.
+
+\begin{cor}\label{inherit}
+Suppose $P$ occurs in $R$. If the positive even category of $\widetilde P$ embeds as a full tensor subcategory of that of $P$ by a unitary tensor functor, then $\widetilde P$ occurs in $R$.
+\end{cor}
+
+\begin{proof}
+Compose with the functor for $P$, apply Lemma \ref{adjusttrace} to $\widetilde P$ and use Theorem \ref{transport}.
+\end{proof}
+
+In particular we need neither an identification of the 2 distinguished objects nor a comparison of the indices. In Theorem \ref{transport} we can equally well ask that the functor take intrinsic traces to right module traces.
+
+
+We pass to scalar tests. Fix a generator $Y$ of $\mathcal C$ and put
+\[
+ V_{rs}=Hom(Y^{\otimes r},Y^{\otimes s}),\qquad
+ \langle x,y\rangle=Tr_{Y^{\otimes r}}(y^*x).
+\]
+There are 2 families of trivalent vertices. They have ordered inputs and one output, with the following labels.
+\[
+ \begin{array}{c@{\qquad\qquad}c}
+ \begin{picture}(142,60)\thicklines\color{strand}
+ \put(0,0){\makebox(44,11){$V_{rs}$}}\put(98,0){\makebox(44,11){$V_{sl}$}}
+ \put(30,12){\line(3,1){36}}\put(112,12){\line(-3,1){36}}
+ \color{operation}\put(71,26){\circle{10}}\color{pair}\put(71,31){\line(0,1){15}}
+ \put(35,47){\makebox(72,11){$V_{rl}$}}
+ \end{picture}
+ &
+ \begin{picture}(142,60)\thicklines\color{strand}
+ \put(0,0){\makebox(44,11){$V_{rs}$}}\put(98,0){\makebox(44,11){$V_{ab}$}}
+ \put(30,12){\line(3,1){36}}\put(112,12){\line(-3,1){36}}
+ \color{operation}\put(71,26){\circle{10}}\put(71,26){\circle*{4}}\color{pair}\put(71,31){\line(0,1){15}}
+ \put(17,47){\makebox(108,11){$V_{r+a,s+b}$}}
+ \end{picture}\\
+ (x,y)\to yx &(x,y)\to x\otimes y
+ \end{array}
+\]
+
+\begin{defn}\label{values}
+Write $\mathcal D(Y)$ for the list of values of all closed contractions of these vertices and their complex conjugates. Pair a leg with a dual leg of the same label. We include the empty circles, with values $\dim V_{rs}$.
+\end{defn}
+
+More explicitly a vertex for $V\times W\to Z$ is a tensor in $Z\otimes\bar V\otimes\bar W$. A conjugate vertex has the bars reversed. Along each edge sum a common orthonormal basis index. The pairings are arbitrary. A crossing here just reorders scalar indices and does not require a braiding of $\mathcal C$. For example, closing a composition vertex against its conjugate gives
+\[
+ \sum_{ij}\|y_jx_i\|_2^2
+\]
+for orthonormal bases of $V_{rs},V_{sl}$. The contractions are independent of all the bases. They are computed in $P$ by the ordinary operations on rectangles and scalar products, with the range projections inserted when $Y$ is a subobject.
+
+\begin{prop}\label{separatevertices}
+Let $K$ be a bimodule of finite right dimension over $R$, using all bimodule maps between its powers. Then $\mathcal D(K)=\mathcal D(Y)$ precisely when there is a functor as in Theorem \ref{transport} taking $Y$ to $K$ up to unitary isomorphism. Equality requires the dimensions in the circle tests to be finite.
+\end{prop}
+
+\begin{proof}
+One direction follows by applying the functor. Conversely identify the spaces of the same label unitarily using the circle tests. Through any finite degree consider the tuple of all the vertices with labels in that range. We claim the 2 tuples are in the same orbit under the product of the unitary groups of the spaces.
+
+Indeed invariant polynomials in the entries and their conjugates separate orbits. For disjoint orbits approximate a continuous separating function on their compact union by polynomials and average over the group. By the first fundamental theorem for the unitary group, see Schrijver \cite{fft}, these polynomials are linear combinations of closed contractions. In detail, after polarization average the coefficient tensor independently at each label. The scalar unitaries force as many barred as unbarred copies, and Schur--Weyl duality spans the invariant tensors by the pairings between them. The claim follows.
+
+The product of all the unitary groups is compact. The closed conditions of intertwining the vertices have the finite intersection property by the claim. The resulting simultaneous unitaries preserve composition and tensor product. They preserve identities by surjectivity, and preserve adjoints since left composition by $x^*$ is the Hilbert space adjoint of left composition by $x$. Apply this last identity to the identity on the target of $x$. Pairing with identities gives preservation of the traces. Passing to direct sums and ranges of projections now gives the required functor. Fullness persists since morphisms between ranges are corners of matrices of morphisms.
+\end{proof}
+
+In particular the test makes no reference to the position of $\eta,m$ inside the category. Once the contractions agree, these maps can be transported together with all the other morphisms.
+
+\section{Finite unitary matrices}
+
+We give coordinates for the image of $Y$. We need only one sequence of finite unitaries, chosen independently. The point here is that our equations will hold exactly in the limit, including the conditions of fullness.
+
+Fix $t>0$, set $b=\lceil t\rceil$ and use $A=M_b(R)$ with the unnormalized trace $Tr\otimes\tau$. For $j\geq0$ put
+\[
+ t_j=2^{-j}\lfloor 2^jt\rfloor,\qquad
+ e_j=diag(1,\ldots,1,0,\ldots,0)\in M_b(D_j),\qquad rank(e_j)=2^jt_j.
+\]
+We use the tensor order, so $e_j\leq e_{j+1}$. Write $e=\sup_j e_j$, of trace $t$, and
+\[
+ q_0=e_0,\qquad q_h=e_h-e_{h-1}\quad(h\geq1).
+\]
+On each nonzero $q_h$ we have a copy of $R$ acting on the sites after $h$. Taking the direct sum gives a normal unital inclusion
+\[
+ \varphi:R\to eAe,\qquad \varphi(x)=\sum_{h\geq0}q_h\otimes x.
+\]
+Here the first site of $x$ is placed at site $h+1$ in the $h$-th summand.
+
+Observe that on $e_{j-1}$, at any level $k\geq2j$, the algebra $\varphi(D_{j-1})$ has the form
+\[
+ D_{j-1}\otimes 1_{m},\qquad m=2^{k-j+1}t_{j-1},
+\]
+up to a permutation of the basis. Indeed on the part $q_h$ move the sites $h+1,\ldots,h+j-1$ to the front, then collect the multiplicities. Thus the free choice is simply an arbitrary rational complex unitary of size $m$.
+
+\begin{defn}\label{sequence}
+At step $j\geq1$ choose $k_j\geq 2j$ and a unitary $u_j$ in
+\[
+ e_{j-1}M_b(D_{k_j})e_{j-1}\ \cap\ (\varphi(D_{j-1})e_{j-1})'
+\]
+with entries in $\mathbb Q+i\mathbb Q$. On a zero corner there is no choice to make. Put
+\[
+ U_j=u_j+e-e_{j-1},\qquad V_n=U_1\ldots U_n,\qquad
+ \rho_U(x)=V_n\varphi(x)V_n^*
+\]
+for $x\in D_n$.
+\end{defn}
+
+The restrictions agree since all later unitaries commute with $\varphi(D_n)$. The map is trace preserving for the trace divided by $t$, so extends normally to $R$. We write $K_U=eL^2(R)^b$ with this left action, and $\mathcal D(U)=\mathcal D(K_U)$. For integral $t$ we have $e_0=e=1$ and the commutation condition leaves precisely the matrix leg and the sites $j,\ldots,k_j$ free.
+
+\begin{lem}\label{normalform}
+Every normal unital inclusion $\alpha:R\to eAe$ is unitarily conjugate in this corner to some $\rho_U$ of Definition \ref{sequence}.
+\end{lem}
+
+\begin{proof}
+We use the $2$-norm of the unnormalized trace $Tr\otimes\tau$. Put $W_0=V_0=e$. We construct unitaries $W_j$ in the corner such that
+\[
+ W_j\alpha(x)W_j^*=V_j\varphi(x)V_j^*\quad(x\in D_j),\qquad
+ \|W_j-W_{j-1}\|_2\leq5\sqrt{t-t_{j-1}}+2^{-j}.
+\]
+Suppose we are at step $j$ and write
+\[
+ \beta=Ad(V_{j-1}^*W_{j-1})\alpha,\quad
+ C=\varphi(D_{j-1})'\cap eAe,\quad f=e_{j-1},\quad q=e-f.
+\]
+Then $\beta$ agrees with $\varphi$ on $D_{j-1}$. The 2 copies of the next $M_2(\mathbb C)$ are in the factor $C$. We first arrange that the copy from $\beta$ commutes with $q$.
+
+Choose a projection $q'$ of the same trace as $q$ in the commutant in $C$ of this copy, which is again a ${\rm II_1}$-factor. Move $q'$ to $q$ by a unitary in $C$ equal to the identity off $q\vee q'$. Its distance from $e$ in $2$-norm is at most $2\sqrt{2(t-t_{j-1})}$. The new copy splits over $f,q$. On $q$ conjugate it to the copy from $\varphi$, at cost at most $2\sqrt{t-t_{j-1}}$. We use here that unital systems of matrix units of the same size in a finite factor are unitarily conjugate.
+
+On $f$ the new copy is the conjugate of the standard one by a unitary $v\in fCf$. Approximate $v$ within $2^{-j}$ by a unitary $u_j$ as in Definition \ref{sequence}. Indeed $\varphi(D_{j-1})f$ has matrix units with rational entries at level $2j$. Expectations onto $fM_b(D_k)f$ for $k\geq2j$ preserve the commutation and converge in $2$-norm. The resulting contractions can be replaced by unitaries in the finite commutants, by extending their polar parts. The squared error in this replacement is bounded by the loss of squared $2$-norm. Finally by the permutation above, skew adjoints with rational real and imaginary parts are dense in the skew adjoints of each such commutant. Their Cayley transforms give the desired density, since a small scalar rotation avoids the eigenvalue $-1$.
+
+Conjugate on $f$ by $u_jv^*$. Omitting any zero corners, the product $h_j\in C$ of the corrections just made satisfies
+\[
+ Ad(h_j)\beta|_{D_j}=Ad(U_j)\varphi|_{D_j},\qquad
+ \|h_j-e\|_2\leq5\sqrt{t-t_{j-1}}+2^{-j}.
+\]
+Taking $W_j=V_{j-1}h_jV_{j-1}^*W_{j-1}$ gives the induction. The bounds are summable, so $W_j$ converges in $2$-norm to a unitary implementing the assertion on $D$, hence on $R$.
+\end{proof}
+
+There is no convergence requirement on $V_n$. It is the sequence of changes of coordinates $W_n$ that converges. Since projections of equal trace over $R$ are equivalent, allowing rectangular matrices, the lemma gives all bimodules of right dimension $t$ up to unitary isomorphism.
+
+We explain how to evaluate the diagrams directly from the matrices. Write $\rho^{(0)}=id_R$ and apply $\rho_U$ entrywise at each step, putting
+\[
+ \rho^{(r+1)}=(id_{M_{b^r}}\otimes\rho_U)\rho^{(r)},\qquad f_r=\rho^{(r)}(1).
+\]
+Then $K_U^{\otimes_R r}=f_r L^2(R)^{b^r}$ with left action $\rho^{(r)}$. Indeed tensoring a free column module on the right by $K_U$ replaces each entry of a matrix acting on that module by its image under $\rho_U$, and we can then take corners. Thus the space with label $(r,s)$ is
+\[
+ \{T\in M_{b^s\times b^r}(R)\mid T=f_sTf_r,\ \rho^{(s)}(x)T=T\rho^{(r)}(x),\ x\in R\}.
+\]
+The scalar product is given by $Tr\otimes\tau$. Composition is matrix multiplication. For $T:r\to s$ and $S:a\to c$ we use
+\[
+ T\otimes_R S=\rho^{(c)}(T)(1_{b^r}\otimes S),
+\]
+again with entrywise application.
+
+Let $\mathcal W_n$ be the words of length $n$ on the $n$ sites in the 4 matrices
+\[
+ 1,\quad X_0=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Z_0=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad X_0Z_0.
+\]
+Let $\mathcal L_m^{rs}$ consist of the rectangular matrix units times the words in $\mathcal W_m$. For each label put
+\[
+ \Pi_{rsn}v=4^{-n}\sum_{w\in\mathcal W_n}\rho^{(s)}(w)v\rho^{(r)}(w)^*.
+\]
+
+\begin{prop}\label{evaluation}
+The circle with label $(r,s)$ has value
+\[
+ \lim_{m\to\infty}\lim_{n\to\infty}
+ \sum_{v\in\mathcal L_m^{rs}}\|\Pi_{rsn}v\|_2^2.
+\]
+When all these values are finite, use the same limits for any closed contraction, summing on each edge over $\Pi_{rsn}v$ with $v\in\mathcal L_m^{rs}$ in place of an orthonormal basis. Only finite matrix calculations over $\mathbb Q+i\mathbb Q$ are needed inside the $2$ limits, using finite corners $e_l$ for nonintegral $t$.
+\end{prop}
+
+\begin{proof}
+The words form an orthonormal basis of $D_n$ and multiply up to signs. After compressing by $f_s,f_r$, the signs cancel in the averaging formula. Thus $\Pi_{rsn}$ is the orthogonal projection in matrix $L^2$ onto the intertwiners for $D_n$ in this corner. These projections decrease to a projection $\Pi_{rs}$. They are contractions in operator norm as well. Hence on bounded inputs the limits are bounded, intertwine $D$ and so intertwine $R$. Conversely every bounded intertwiner is fixed. The range is therefore the $L^2$ closure of exactly the space we want.
+
+The sets $\mathcal L_m^{rs}$ increase to an orthonormal basis. The formula for the circle is the Hilbert space trace of $\Pi_{rs}$, possibly infinite. When finite, the range consists of bounded intertwiners. At fixed $m$ we can first pass to the limit in $n$ in each coefficient
+\[
+ \langle yx,z\rangle,\qquad \langle \rho^{(c)}(x)(1\otimes y),z\rangle
+\]
+and its conjugate, by $2$-norm continuity on bounded sets. Now on each edge the sum of the rank one operators
+\[
+ z\to\langle z,\Pi_{rs}v\rangle \Pi_{rs}v,\qquad v\in\mathcal L_m^{rs},
+\]
+converges to the identity of the corresponding space. This proves the contraction formula, including edges joining legs of the same vertex.
+
+For integral $t$ the images of dyadic matrices are dyadic, with entries still in $\mathbb Q+i\mathbb Q$ for inputs over this field. Thus the calculation inside the 2 limits is finite.
+
+For arbitrary $t$ we explain how to keep just these 2 limits. In a calculation at $m,n$ replace each application of $\rho_U$ to a matrix with entries in $D_a$ by entrywise application of
+\[
+ \rho^{[l]}(x)=V_l e_l\varphi(x)e_l V_l^*,\qquad l=\max(a,n).
+\]
+The output has entries at level at most $\max(l+a,k_1,\ldots,k_l)$ since $e_l$ commutes with $U_1,\ldots,U_l$. Only their restrictions to $e_l$ are used. Use a common level for sums, and at each new application take $a$ to be the level reached so far.
+
+Indeed for a scalar entry $x\in D_a$ the squared $2$-norm error is $(t-t_l)\|x\|_2^2$ by compatibility at level $l$ and the tail formula for $\varphi$. Hence for an approximate matrix input $x'$ at level $a$ and exact input $x$ we have
+\[
+ \|\rho_U(x)-\rho^{[l]}(x')\|_2
+ \leq\sqrt t\,\|x-x'\|_2+2^{-n/2}\|x'\|_2.
+\]
+Both maps are contractions in operator norm. For each fixed label this gives errors bounded by a constant times $2^{-n/2}$ on the words, independently of the word. The same holds for the averages since the coefficients are positive and sum to $1$. Products preserve such bounds by the operator norm bounds, as do the fixed further iterations in the tensor vertices. At fixed $m$ the number of edge assignments is independent of $n$. Thus the total error tends to zero before we let $m$ increase.
+\end{proof}
+
+We can now prove Theorem A.
+
+\begin{thm}\label{unitary}
+A subfactor planar algebra $P$ appears as the planar algebra of a finite index subfactor $Q\subset R$ if and only if, for one or equivalently any generator $Y$ of its positive even category, we have
+\[
+ \mathcal D(Y)=\mathcal D(U)
+\]
+for a sequence of finite unitaries with entries in $\mathbb Q+i\mathbb Q$ as in Definition \ref{sequence}, with $t=Tr_Y(1)$.
+\end{thm}
+
+\begin{proof}
+For a realization take the functor of Theorem \ref{transport} and apply Lemma \ref{normalform} to the image of $Y$. By Proposition \ref{separatevertices} we have $\mathcal D(Y)=\mathcal D(U)$. Conversely this equality gives the full functor by the same proposition, hence a realization by Theorem \ref{transport}. Proposition \ref{evaluation} computes all the tests without a choice of intertwiners.
+\end{proof}
+
+For $N>1$ we can remove one copy of the unit, already present in degree zero, and use
+\[
+ Y=(1-\eta\eta^*)X,\qquad t=N-1.
+\]
+At integer index $N>1$ this gives a matrix leg of size $N-1$, also for reducible inclusions.
+
+By Lemma \ref{adjusttrace} we can also use the intrinsic trace for $\mathcal D(Y)$ and $t=d(Y)$, keeping the right module trace for $\mathcal D(U)$. Indeed Proposition \ref{separatevertices} then gives exactly a functor taking the intrinsic trace to the right module trace. For spherical planar algebras this makes no change.
+
+Here is an example where a single sequence of matrices works for a continuum of indices. Take complementary projections $p_1,p_2$ in $R$ of traces $s,1-s$, with $0<s<1/2$. Choose isomorphisms $\alpha_i:Q\to p_iRp_i$ with $Q\simeq R$ and use the inclusion
+\[
+  Q\to R,\qquad x\to\alpha_1(x)+\alpha_2(x).
+\]
+The 4 corners of $L^2(R)$ give the unit twice and a pair $Z,\bar Z$ of inverse bimodules, of right dimensions $s/(1-s),(1-s)/s$. Indeed $p_iL^2(R)p_j$ implements the equivalence of the 2 corners and has right dimension $\tau(p_i)/\tau(p_j)$. Thus the index is
+\[
+ N=2+\frac{s}{1-s}+\frac{1-s}{s}=\frac1{s(1-s)}.
+\]
+Use the canonical rigid planar algebra with its 2 closures. All integral powers of $Z$ are distinct by their right dimensions. The even category is the category of finite dimensional $\mathbb Z$-graded Hilbert spaces. Indeed reduce words in $Z,\bar Z$ by cancelling adjacent inverses with unitary evaluations. Disjoint cancellations commute and overlapping ones agree by the conjugate equations. This gives coherent products of the powers.
+
+Take $Y=Z\oplus\bar Z$ with the intrinsic trace, so $t=2$ throughout. Number the sites by $\mathbb Z$ and use the bilateral shift $\sigma$ and its inverse, with
+\[
+ \rho_U(x)=diag(\sigma(x),\sigma^{-1}(x)).
+\]
+Every nonzero power of the shift is outer. An implementing unitary approximated in $2$-norm by a local unitary would almost fix a traceless unitary on a distant site, whereas the shift moves it a distance $\sqrt2$. Thus the powers give distinct invertible bimodules, with the same graded category and unit right dimensions. For either permutation of sites construct $V_j$ from $V_{j-1}$ by multiplying on the right by a transposition taking $j$ to the current preimage of its prescribed destination, using the identity if already correct. This preimage is at least $j$. Taking the 2 transpositions on the 2 diagonal blocks gives the required $U_j$ with entries $0,1$. The unequal traces reappear only in reconstructing the inclusion.
+
+
+For the problem of \cite{bern,hyper} take a compact matrix quantum group $G$ as in Woronowicz \cite{wor}, assumed of Kac type, and a generator $Y$ of $Rep(G)$, for instance $u\oplus\bar u$ with $u$ fundamental. Use $V_{rs}=Hom_G(Y^{\otimes r},Y^{\otimes s})$ with the ordinary trace.
+
+\begin{cor}\label{groupcriterion}
+There is a minimal action of $G$ on a finite factor $B$ with $Q=B^G\simeq R$ if and only if $\mathcal D(Y)=\mathcal D(U)$ for a sequence as in Definition \ref{sequence} with $t=\dim Y$.
+\end{cor}
+
+\begin{proof}
+Put $v=1\oplus u$ and let $G$ act by conjugation on the full matrix algebra $A=End_{\mathbb C}(v)$. This action preserves the canonical trace by the Kac assumption. It is faithful since the representation $w=v\otimes\bar v$ on $A$ contains $u,\bar u$. Also $Z(A)\cap A^G=\mathbb C$.
+
+Use the invariant planar algebra $P(A,G)$ for $\mathbb C\subset A$ as in \cite{new}. Its rectangles are the intertwiners between powers of $w$, by bending the invariant vectors in the tensor powers of $A$. Right closure is the ordinary trace. Thus its positive even category is $Rep(G)$, since $w$ generates. A minimal action as in the statement gives a realization of $P(A,G)$ by the fixed point construction $Q\subset A\mathbin{\Box}_G B$ of \cite{new}. The upper factor is hyperfinite by finite index. Apply Theorem \ref{unitary}.
+
+Conversely Theorem \ref{unitary} gives a realization of $P(A,G)$ in $R$, with $Q\subset R$ and $Q\simeq R$. Apply \cite{new} to the identity embedding of this invariant planar algebra. This gives a tracial semidual action on $B$ with $B^G=Q$. There are no extra boxes. For the scalar lower algebra, \cite{new} therefore gives
+\[
+ Hom_G(z,Q'\cap B)=0
+\]
+for each nontrivial irreducible $z$ in a power of $w$. These exhaust the nontrivial irreducibles. The fixed part is scalar since $Q$ is a factor. Thus $Q'\cap B=\mathbb C$, proving factoriality. The action is faithful by semiduality, hence minimal.
+\end{proof}
+
+More generally, for fully faithful unitary tensor functors we have
+\[
+ \begin{array}{ll}
+ \mathcal C_P\to Rep(G):&
+ B^G\simeq R\text{ for a minimal action}\ \Longrightarrow\ P\text{ occurs in }R,\\[3pt]
+ Rep(G)\to\mathcal C_P:&
+ P\text{ occurs in }R\ \Longrightarrow\ B^G\simeq R\text{ for a minimal action}.
+ \end{array}
+\]
+Indeed apply Corollary \ref{inherit} to $P$ and $P(A,G)$. We can use either even category $\mathcal C_P$ by duality, since the basic construction preserves hyperfiniteness and taking the dual twice gives an amplification. In particular unitarily equivalent representation categories give the same answer to the minimal action problem.
+
+At integer index $N>1$, Pinzari and Roberts \cite{pr} can also use $O_N^+$, with the same spectral spaces $P_{r+}$ and a tracial invariant state. The fixed point algebra in their construction is $\mathbb C$.
+
+\section{Finite tests for the projection}
+
+We return to Theorem \ref{projection}. We must check that the columns exhaust the central vectors and that their operations agree, using only the entries of $p$.
+
+Enumerate the words of Section 4 as $u_j$, $j\geq1$. For the end actions $\lambda_r,\rho_r$ on $H_r$ put
+\[
+ \nabla_j=\lambda_r(p(u_j))-\rho_r(p(u_j)),\qquad
+ \Lambda_b=1-\frac14\sum_{j=1}^b 2^{-j}\nabla_j^*\nabla_j.
+\]
+These operators depend on $r$. For $r\geq1$ let $w$ range over finite linear combinations of elementary tensors of matrix units with coefficients in $\mathbb Q+i\mathbb Q$. At $r=0$ use $p(w)$ for $w$ a rational matrix in $D$, writing simply $w$ for this vector.
+
+\begin{lem}\label{heat}
+The orthogonal projection $\Pi_r$ onto $Z_r(p)$ is the strong limit of $\Lambda_b^b$. In particular
+\[
+ G_r(w,v)=\lim_{b\to\infty}\langle \Lambda_b^b w,v\rangle_p
+\]
+is the Gram matrix of a total family in $Z_r(p)$.
+\end{lem}
+
+\begin{proof}
+Each $\nabla_j$ has norm at most $2$, so $0\leq \Lambda_b\leq1$. Its norm limit $\Lambda$ has $1$-eigenspace exactly the common kernel of the $\nabla_j$, by the strictly positive weights. The spectral theorem gives $\Lambda^b\to\Pi_r$ strongly, and $\|\Lambda_b^b-\Lambda^b\|\leq b2^{-b}$. Finally $\langle\Pi_r w,v\rangle_p=\langle\Pi_r w,\Pi_r v\rangle_p$.
+\end{proof}
+
+For fixed $b$ the displayed scalar product is itself a limit of matrix expressions. Replace each occurrence of $p$, including those in the scalar product, by $p_n$, starting with $n$ large enough to contain all letters. Indeed $p_n E_n(x)\to p(x)$ in $2$-norm on each bounded input, and the same convergence holds for varying uniformly bounded inputs converging in $2$-norm, by contractivity. Induction over products, adjoints and applications of $p$ proves the assertion. Thus $G_r$ uses only 2 successive limits of polynomials in the entries of compressions.
+
+\begin{prop}\label{readops}
+Suppose $G_0$ has rank $1$. The scalar products of the insertions, reflections and caps on the columns $\Pi_r w$, against the columns $\Pi_s v$ of the output degree, are iterated limits of matrix expressions in the $p_n$.
+\end{prop}
+
+\begin{proof}
+For reflection and caps use Lemma \ref{heat} on input and output and the preceding approximation. These maps are bounded. For insertion, denote insertion into gap $j$ of $x$ by $I_j(x,y)$, where $y$ is the inserted column. For $r,s\geq1$ the vector $I_j(\Pi_r w,\Pi_s v)$ is
+\[
+ \lim_{a\to\infty}\lim_{b\to\infty}
+ I_j(\Lambda_a^a w,\Lambda_b^b v).
+\]
+On the right use ordinary concatenation in each elementary tensor, in the indicated position. For fixed $a$ the outside letters are a finite sum of bounded words. Inserting a variable vector between fixed words is bounded, with norm at most the product of the norms of the outside letters, by the relative tensor product formula. Thus the inner limit exists. Now $\Pi_s v$ is central, and insertion of this vector has norm at most $\|\Pi_s v\|$ on all of $H_r$, by Section 2. This gives the outer limit. The order here matters since an arbitrary approximant to the inserted vector need not be central. Test against the output columns and use the matrix approximation at fixed powers. Degree zero uses scalar multiplication.
+\end{proof}
+
+There is a convenient way to dispense even with the choice of the unitary identifications in Theorem \ref{projection}. In each positive box choose an orthonormal basis for the column scalar product, using $1$ in degree zero. Record the scalar products of the operations in Definition \ref{column} on basis vectors against basis vectors. Include the Gram matrices of the bases.
+
+\begin{thm}\label{records}
+For a projection as in Theorem \ref{projection}, the column identifications exist precisely under the following $2$ conditions.
+\begin{enumerate}
+\item In every degree $r$ the matrix $G_r$ has rank $\dim P_{r+}$.
+\item Through each degree $h$ the recorded numbers can be approximated arbitrarily closely, simultaneously, using lists of columns $\Pi_r w$ in place of the chosen bases and $1$ in degree zero.
+\end{enumerate}
+Only operations with all degrees at most $h$ need be used in the second condition.
+\end{thm}
+
+\begin{proof}
+If the identifications exist, use density and continuity. Conversely the rank test gives the required finite dimensions, including factoriality at degree zero. For $h\to\infty$ use errors tending to zero. The Gram conditions bound all the chosen vectors in each fixed degree. By compactness and diagonal selection they converge along a common subsequence to orthonormal bases. The scalar products against the output bases give exactly the required operations, by continuity. This proves the assertion.
+\end{proof}
+
+In particular the fullness test uses only determinants. For example, to require that $Z_r(p)$ have dimension at most $d$ it suffices to set to zero all the principal minors of order $d+1$ in $G_r$. The lower bound is automatic if one has the approximating bases.
+
+
+We give a finite version of the criterion. A single matrix of a sufficiently large size will take care of any finite list of conditions. We explain exactly where a uniform choice is needed.
+
+\begin{defn}\label{charts}
+For a prescribed index $N\geq1$ let $K_n(N)$ be the set of self-adjoint operators $T$ on $L^2(D_n)$ satisfying
+\[
+ 0\leq T\leq1,\qquad T(1)=1,\qquad
+ N T-id_{D_n}\ \text{completely positive}.
+\]
+We use the compression $T\to E_m T|_{D_m}$ from level $n$ to level $m\leq n$.
+\end{defn}
+
+The first inequality is in Hilbert space order. These sets are compact. In terms of the Choi matrix of $T$, the last condition is the matrix inequality of Choi \cite{choi}
+\[
+ N C_T\geq\Omega\Omega^*,\qquad C_T=\sum_{ij}e_{ij}\otimes T(e_{ij}),
+ \qquad \Omega=\sum_i e_i\otimes e_i .
+\]
+In particular these tests use only real polynomial conditions in the matrix entries. Compressions are onto, since one can extend by tensoring with the identity map.
+
+\begin{lem}\label{idemp}
+A compatible family $T_n\in K_n(N)$ consists of the compressions of a projection as in Theorem \ref{projection} precisely when for all $m$ and $x\in D_m$ we have
+\[
+ \lim_{n\to\infty}\|T_n(x)\|_2^2=\langle T_m(x),x\rangle.
+\]
+It suffices to use rational $x$ and the convergence is increasing.
+\end{lem}
+
+\begin{proof}
+The compatible matrix coefficients define a unique positive contraction $T$ on $H$. For $n\geq m$ we have $T_n(x)=E_n T(x)$. The difference between the right side and the limit on the left is $\langle(T-T^2)x,x\rangle$. This proves both assertions.
+\end{proof}
+
+Here is the entire idempotence test. For each $m$, each rational matrix $x\in D_m$ and each $h\geq1$ impose
+\[
+ \bigvee_{n\geq m}\left(
+   \langle T_m(x),x\rangle-\|T_n(x)\|_2^2\leq 1/h
+ \right).
+\]
+The difference is positive or zero and decreases in $n$. Thus a choice of one level $n$ suffices for this triple. For finitely many triples the matrix at the largest chosen level gives all the others by compression.
+
+We add the rank tests of Theorem \ref{records} and its approximation tests with errors $1/h$ through degree $h$. In the latter use a countable union over the lists of rational words. For the ranks use the principal minors as explained after Theorem \ref{records}. Replace each scalar product by the ordered limits above. Use rational margins in making comparisons. For instance, for a convergent real sequence,
+\[
+ \lim_{j\to\infty} f_j<c\quad\Longleftrightarrow\quad
+ \bigvee_{b\geq1}\ \bigvee_{l\geq1}\ \bigwedge_{j\geq l}
+ \big(f_j\leq c-1/b\big).
+\]
+Use the analogous rule with reversed inequalities and obtain weak comparisons by using all positive rational tolerances. Apply the rule from the outside in, taking the same cutoff for entries in a finite polynomial whenever a simultaneous limit is used. For a strict polynomial inequality in several limits, take the union over rational open boxes whose closures satisfy the inequality, and require the real and imaginary parts to lie in the chosen box. A weak inequality is the conjunction of its strict enlargements by $1/h$. This also treats limits taken in different orders. All limits used for the ranks exist once Lemma \ref{idemp} holds. For the insertions use first the rank test at zero. Thus possible divergence away from the earlier conditions has no effect.
+
+The result is a countable expression with conjunctions and disjunctions and closed polynomial tests at the ends. A choice at a disjunction is one integer, specifying a rational list, margin or cutoff as appropriate. Retain the selected term at each disjunction and all terms at each conjunction. For a finite test take finitely many of the retained polynomial conditions, using a single $T\in K_n(N)$ at the largest level needed and its compressions at the smaller levels.
+
+\begin{thm}\label{finite}
+The planar algebra $P$ of index $N$ occurs in $R$ if and only if the choices can be made once so that every finite test passes. Equivalently, one can bound each choice in advance by a finite integer and allow the choices within these bounds to vary in the finite tests.
+\end{thm}
+
+\begin{proof}
+A projection in Theorem \ref{projection} gives true terms at all the required disjunctions. Conversely, for fixed choices the retained conditions are closed on the compact space of compatible families of Definition \ref{charts}. Every finite test extends to such a family by tensoring with identities above its last level. Compactness gives a simultaneous solution. Reading the comparisons back, apply Lemma \ref{idemp}, Theorem \ref{records} and Theorem \ref{projection}.
+
+For the bounded version take the product also with the finite sets of allowed choices. For each polynomial condition impose it only when the choices on the finite path leading to it select that path. This is closed since the path condition is open and closed. Now use the same compactness argument, taking any finite list of these implications as the finite test.
+\end{proof}
+
+In this form no matrix variables for box embeddings, basis elements or inclusions between different levels are needed. The price is that the cutoffs, including those for computing the central projections, must work simultaneously. The theorem gives no universal bounds for them.
+
+We use the following notion of convergence of planar algebras. In each fixed degree the dimensions eventually agree, and in orthonormal column bases the recorded numbers of Theorem \ref{records} converge, as do the indices.
+
+\begin{prop}\label{bounds}
+Suppose $P^{(j)}\to P$ in the above sense. If every fixed finite list of the bounded tests passes eventually with common bounds on the choices, then $P$ occurs in $R$.
+\end{prop}
+
+\begin{proof}
+Use a common upper bound for the indices in Definition \ref{charts} as ambient compact parameter space and retain the actual index inequality as a condition. At any finite list, pass to a subsequence with the finitely many choices constant and the top matrix convergent. All inequalities are closed, including those using the recorded numbers as coefficients. Apply Theorem \ref{finite}.
+\end{proof}
+
+Let $G=S_N^+$ be the quantum permutation group of Wang \cite{wang}, with fundamental representation $u$. In a semidual realization put $Q=B^G$. By \cite{new} the relative commutant $C(P)=Q'\cap B$ with its 2 actions depends only on $P$. Semiduality means that each unitary representation $v$ has a unitary eigenmatrix $V$ satisfying $(id\otimes\alpha)V=v_{12}V_{13}$ for the left action $\alpha$.
+
+\begin{cor}\label{semidual}
+For integer $N\geq5$ the data $C(P)$ of a planar algebra of index $N$ occur for a tracial semidual action on a factor $B$ with $Q=B^G\simeq R$ and factorial upper endpoint
+\[
+ \mathbb C^N\mathbin{\Box}_G B=
+ \{(x_i)\in B^N\mid \alpha(x_i)=\textstyle\sum_j u_{ij}\otimes x_j\}
+\]
+if and only if the projection of Theorem \ref{projection} exists for $P$.
+\end{cor}
+
+\begin{proof}
+For such an action the invariant is $P$ by \cite{new}, and the upper factor is hyperfinite by finite index. Conversely $Q$ in Theorem \ref{projection} is hyperfinite by the trace expectation and Connes' theorem \cite{connes}. Apply the reconstruction and factoriality results of \cite{new,integer}.
+\end{proof}
+
+For $C(P)=\mathbb C$ this gives the minimal action problem of \cite{hyper}. In general one needs the operations as well as the ranks. The family of index $16$ in \cite{new} illustrates this distinction. The averaging in this section plays the role of averaging on larger matrix algebras in \cite{bern}, here with the entire family of central spaces prescribed.
+
+
+\section{The index of a compression}
+
+We turn to the index itself. For a unital completely positive map $T$ on a full matrix algebra put
+\[
+ c(T)=\inf\{c\geq1\mid cT-id\text{ is completely positive}\}.
+\]
+Write $C_T^\dagger$ for the inverse of $C_T$ on its range, extended by zero on the kernel. We can compute $c(T)$ with one vector, regardless of the dimension of the matrix algebra.
+
+\begin{prop}\label{choi}
+For $\Omega$ as in Section $5$ we have
+\[
+ c(T)=\langle C_T^\dagger\Omega,\Omega\rangle
+\]
+when $\Omega$ belongs to the range of $C_T$, and $c(T)=\infty$ otherwise. For any subfactor $Q\subset R$ and $p=E_Q$ we have $c(p_n)\nearrow N=[R:Q]$.
+\end{prop}
+
+\begin{proof}
+The inequality $cC_T\geq\Omega\Omega^*$ forces the range condition. On the range conjugate by the inverse square root. The remaining rank one operator has norm equal to the displayed number. The inequality implies $c\geq1$ by unitality. Compression can only decrease $c$, and Proposition \ref{indexcp} gives the supremum.
+\end{proof}
+
+We use the trace preserving expectation $S$ onto a unital subalgebra of a matrix algebra. Up to unitary conjugacy we can write the inclusion as
+\[
+ \bigoplus_i M_{a_i}(\mathbb C)\otimes1_{b_i}
+ \ \subset\ M_d(\mathbb C),\qquad d=\sum_i a_i b_i.
+\]
+For the completely positive index of this expectation $S$, see Gao, Junge and LaRacuente \cite{gjl}. We recall the computation. Its Choi matrix on the $i$-th diagonal part, after reordering, is
+\[
+ \Omega_{a_i}\Omega_{a_i}^*\otimes b_i^{-1}1_{b_i^2}.
+\]
+Here $\Omega_j=\sum_{h=1}^j e_h\otimes e_h$. The component of $\Omega_d$ is $\Omega_{a_i}\otimes\Omega_{b_i}$. Its contribution in Proposition \ref{choi} is $b_i^2$, so
+\[
+ c(S)=\sum_i b_i^2.
+\]
+
+Thus whenever infinitely many $p_n$ are idempotent and $N=[R:Q]$ is finite, $N$ is an integer. In fact the corresponding integers eventually equal the index. We record what happens to the inclusions at these levels.
+
+\begin{prop}\label{exact}
+If $p_n$ is idempotent along a cofinal subsequence, it is there the expectation onto $Q\cap D_n$. The resulting commuting squares are eventually nondegenerate when the index is finite. After a further subsequence their horizontal inclusions all have the same graph.
+\end{prop}
+
+\begin{proof}
+For $x\in D_n$ we have $\|p(x)\|_2^2=\langle p_n(x),x\rangle=\|p_n(x)\|_2^2$. Hence $p(D_n)\subset D_n$ and the assertion about the expectations follows. The union of the intersections is weakly dense in $Q$ since $p E_n(x)\to p(x)$ in $2$-norm. The graph of the horizontal inclusion is a star with edge multiplicities $b_i$ as above. Once $\sum_i b_i^2=N$ there are only finitely many such graphs.
+
+For 2 such levels let $A\subset B$ be the earlier row and $C\subset D$ the later row. A right basis $s_j$ for $B$ over $A$ has $\sum_j s_js_j^*=(\sum_i b_i^2)1$. Indeed in the notation above one can take
+\[
+ \sqrt{b_i}\,e_{h,(i,1,t)},\qquad
+ 1\leq h\leq d,\quad 1\leq t\leq b_i,
+\]
+where the $1$ selects one coordinate in $\mathbb C^{a_i}$. In the basic construction of the later row with projection $e$, the sum $\sum_j s_j e s_j^*$ is a projection, by the commuting square and the basis identity. On the later basic construction use the canonical trace $Tr(xey)=\tau(yx)$ for $x,y\in D$. Using the same basis formula for the later row, its value on the identity is the sum of squares of the later multiplicities. This equals $Tr(\sum_j s_j e s_j^*)$, so the projection is $1$. The basis therefore expands every element of $D$ over $C$, proving nondegeneracy.
+\end{proof}
+
+We now give a second way of reading the index. It uses no amplification and leads to a norm estimate for the finite compressions. For a unital positive map $T$ on $M_d(\mathbb C)$ put
+\[
+ h(T)=\min_{\xi\in\mathbb C^d,\ \|\xi\|=1}
+       \langle T(\xi\xi^*)\xi,\xi\rangle .
+\]
+For 2 such maps $T,S$ we have
+\[
+ 2|h(T)-h(S)|\leq\|T-S\|,
+\]
+by testing the difference on the symmetries $2\xi\xi^*-1$. Here we use the operator norm on the matrices, both at the source and at the target.
+
+\begin{thm}\label{pure}
+For a subfactor $Q\subset R$ of index $N$ and $p=E_Q$ we have
+\[
+ h(p_n)\searrow N^{-1}.
+\]
+This holds for every increasing exhaustion by full matrix algebras, with the convention $1/\infty=0$.
+\end{thm}
+
+\begin{proof}
+For a projection $e\in D_n$ of rank one the quotient $\tau(p(e)e)/\tau(e)$ is exactly the expression being minimized. Decomposing an arbitrary nonzero projection in $D_n$ into rank one projections can only decrease this quotient for at least one summand, since $\tau(p(e_i)e_j)\geq0$ for any 2 summands $e_i,e_j$. Thus
+\[
+ h(p_n)=\min_{0\ne e=e^*=e^2\in D_n}\frac{\|p(e)\|_2^2}{\tau(e)} .
+\]
+This proves monotonicity. Every projection $e\in R$ is a $2$-norm limit of projections in $D_n$. Indeed use the spectral cut at $1/2$ of $E_n(e)$, a closest projection to $E_n(e)$ in $2$-norm, as follows by maximizing $\tau((2E_n(e)-1)f)$ over projections $f$. Hence the limit $\beta$ is the infimum of the same quotient over all nonzero projections in $R$.
+
+This infimum over projections occurs in Pimsner and Popa \cite{pp}. We recall why $\beta$ is the best constant in $p(x)\geq\beta x$ for $x\geq0$. Any such constant is bounded by the infimum, by testing on projections. Conversely assume $\beta>0$. If $y\geq0$ and $p(y)\leq1$, a nonzero spectral projection $e=1_{(t,\infty)}(y)$ with $t>1/\beta$ would give
+\[
+ p(e)\leq t^{-1}1,\qquad \tau(p(e)e)\leq t^{-1}\tau(e)<\beta\tau(e).
+\]
+Thus $y\leq\beta^{-1}1$. Apply this to $y=(p(x)+\varepsilon)^{-1/2}x(p(x)+\varepsilon)^{-1/2}$, using bimodularity, and let $\varepsilon\to0$. The claim follows. For diffuse $Q$ conclude by \cite{pp}, and for finite dimensional $Q$ use projections of arbitrarily small trace as in Proposition \ref{indexcp}.
+\end{proof}
+
+In particular the minimum in this theorem and the inverse Choi constant above have the same limit. At a finite level they need not agree. The following is the matrix case of the formula of Pimsner and Popa \cite{pp}, also recalled in Gao, Junge and LaRacuente \cite{gjl}. We include the short proof.
+
+\begin{lem}\label{matrixwitness}
+For the matrix expectation $S$ above and any $k\geq1$ we have
+\[
+ h(id_k\otimes S)^{-1}=\sum_i b_i\min(ka_i,b_i).
+\]
+In particular $h(S)^{-1}$ is an integer.
+\end{lem}
+
+\begin{proof}
+Amplifying replaces $a_i$ by $ka_i$, so take $k=1$. Write a unit vector $\xi$ as a sum of components $\sqrt{t_i}\xi_i$ in the different blocks, where $\|\xi_i\|=1$ and $\sum_i t_i=1$. Write $\rho_i$ for the partial trace of $\xi_i\xi_i^*$ over $\mathbb C^{b_i}$, using the ordinary unnormalized trace. It has trace $1$ and rank at most $r_i=\min(a_i,b_i)$. Thus
+\[
+ \langle S(\xi\xi^*)\xi,\xi\rangle
+ =\sum_i\frac{t_i^2}{b_i}Tr(\rho_i^2)
+ \ \geq\ \sum_i\frac{t_i^2}{b_i r_i}
+ \ \geq\ \frac{1}{\sum_i b_i r_i}.
+\]
+Both bounds are attained. Use $\xi_i=r_i^{-1/2}\sum_{j=1}^{r_i} e_j\otimes e_j$ in each block and take $t_i$ proportional to $b_i r_i$.
+\end{proof}
+
+Applying the norm estimate for $h$ above gives a uniform obstruction.
+
+\begin{thm}\label{gap}
+Let $Q\subset R$ have finite noninteger index $N$ and put $p=E_Q$. Then
+\[
+ \liminf_{n\to\infty}\ \inf_S\|p_n-S\|\ \geq\
+ 2\min\left\{ \frac{1}{\lfloor N\rfloor}-\frac1N,\
+                 \frac1N-\frac{1}{\lceil N\rceil}\right\},
+\]
+where $S$ runs through all trace preserving conditional expectations on $D_n$.
+\end{thm}
+
+\begin{proof}
+By Lemma \ref{matrixwitness} the distance is at least $2$ times the distance from $h(p_n)$ to the set of reciprocals of positive integers. Apply Theorem \ref{pure}.
+\end{proof}
+
+For instance at index $9/2$ the lower bound is $2/45$. No irreducibility or extremality is needed. There is also a restriction on approximations at integer index.
+
+\begin{cor}\label{integralgap}
+Suppose $N=[R:Q]<\infty$ and $\|p_n-S_n\|\to0$ along a subsequence for matrix expectations $S_n$. Then eventually on this subsequence
+\[
+ \sum_i b_i^2=N,\qquad a_i\geq b_i\quad\text{for all }i
+\]
+in the notation above for the ranges of $S_n$.
+\end{cor}
+
+\begin{proof}
+For $k=1,2$ we have $h(id_k\otimes p_n)\to1/N$, since these numbers are bounded below by $1/N$ by complete positivity and above by $h(p_n)$ by using product vectors. The same holds for $S_n$, since amplification by $2$ costs at most a factor $2$ in norm by the matrix entry bound. The 2 integers of Lemma \ref{matrixwitness} are therefore eventually both $N$. This forces $\min(a_i,b_i)=\min(2a_i,b_i)$ in every block, proving the result.
+\end{proof}
+
+For example consider an outer product type action of a finite group $G$ with each tensor factor a full matrix algebra of size a power of $2$, the action on each factor given by an ordinary unitary representation. At the tensor endpoints the compressions for $Q=R^G\subset R$ are the exact expectations onto $D_n^G$ by averaging. In the isotypic decomposition $a_\pi$ is the multiplicity and $b_\pi=\dim\pi$. Since $N=|G|$, all irreducibles eventually occur by the sum of squares formula, with $a_\pi\geq b_\pi$ by Corollary \ref{integralgap}. For more on product actions see \cite{bern}.
+
+We finish with examples where the Choi constant already detects the full noninteger index at a finite stage.
+
+\begin{prop}\label{rational}
+For positive integers $a,b$ and $d=a+b$, there is a reducible inclusion $Q\subset R$ of index $N=d^2/(ab)$ for which $c(T)=N$ already for the compression $T$ to $M_d(\mathbb C)$.
+\end{prop}
+
+\begin{proof}
+In $R=M_d(\mathbb C)\otimes R_0$, with $R_0$ hyperfinite of type ${\rm II_1}$, take as $Q$ the diagonal copy $x\to diag(\alpha(x),\beta(x))$ of $R_0$ given by isomorphisms onto the 2 diagonal corners. Put $s=a/d$. The right module from the first column of blocks has dimension $1/s$, by the normalized corner trace, and the second gives $1/(1-s)$. Indeed a row of $a$ entries over $R_0$ represents a minimal matrix corner of the right regular $M_a(R_0)$-module, with dimension $1/a$, and there are $d$ rows. Thus the index is $N=1/s+1/(1-s)$.
+
+We can choose the isomorphisms so that the inverse images of $M_a(\mathbb C)$ and $M_b(\mathbb C)$ are independent tensor factors of $R_0$, by writing $R_0=M_a(\mathbb C)\otimes M_b(\mathbb C)\otimes R_1$. The expectation onto the diagonal copy, in its $R_0$ coordinates, is $s\alpha^{-1}(x_{11})+(1-s)\beta^{-1}(x_{22})$. The compression to $M_d(\mathbb C)$ is therefore
+\[
+ \begin{pmatrix}x&y\\ z&w\end{pmatrix}
+ \longrightarrow
+ \begin{pmatrix}
+ sx+(1-s)tr_b(w)1_a&0\\
+ 0&str_a(x)1_b+(1-s)w
+ \end{pmatrix}.
+\]
+On the 2 equal-block parts the Choi matrix is the direct sum of $s\Omega_a\Omega_a^*$ and $(1-s)\Omega_b\Omega_b^*$. The remaining parts are orthogonal to $\Omega_d$. Proposition \ref{choi} gives the assertion.
+\end{proof}
+
+The choices $(a,b)=(1,2),(1,3)$ give $9/2,16/3$ respectively, with the second example already on the dyadic chain. These are instances of the reducible construction of Jones \cite{index}. For $a\ne b$ the different corner weights matter, and we use the canonical rigid planar algebra with its 2 closures.
+
+
+\section{The irreducible index problem}
+
+Consider the index question of Connes. Write $I(R)$ for the set of finite indices of irreducible subfactors of $R$. For this problem there is no need to go beyond a single pair of strings.
+
+\begin{thm}\label{indexset}
+We have
+\[
+ I(R)=\left\{\sup_n c(p_n)\ \Big|\ p^*=p=p^2,\quad p1=1,\quad
+ rank\,G_1=1,\quad \sup_n c(p_n)<\infty\right\},
+\]
+where the $p_n$ must be completely positive. In particular the only Gram matrix needed is computed on the ordinary spin space $H$.
+\end{thm}
+
+\begin{proof}
+By Lemma \ref{expect} we have $p=E_Q$. The rank is $1$ precisely when $Q'\cap R=\mathbb C$, since the central vectors in $L^2(R)$ form $L^2(Q'\cap R)$. Indeed the spectral projections of the absolute value of a central vector and the partial isometry in its polar decomposition commute with $Q$. This also forces factoriality of $Q$. Now apply Proposition \ref{choi}.
+\end{proof}
+
+For a bounded interval of indices $[1,l]$ one can use the finite tests of Section 5 with the rank condition only at $1$, and with the additional requirement that $N=\sup_n c(p_n)$. The upper bound is part of Definition \ref{charts}. For the lower bound, for each positive rational $t<N$ require a level $n$ and a rational vector detecting a negative value of $tC_{p_n}-\Omega\Omega^*$. Use a rational margin as in Section 5. In order to have closed conditions with variable $N$, take the disjunction of $N\leq t$ and the witness condition for every $t$. With fixed bounds on the choices the resulting set of indices is compact.
+
+We now apply the perfect set theorem for analytic sets, see Kechris \cite{kechris}, keeping track of the embeddings as well. Continuity for embeddings refers to pointwise $2$-norm convergence.
+
+\begin{thm}\label{cantor}
+The set $I(R)$ is analytic. If it is uncountable there exists a Cantor set $K\subset I(R)$ and a continuous family of embeddings $\alpha_N:R\to R$ for $N\in K$ giving subfactors $Q_N=\alpha_N(R)$ with
+\[
+ Q_N'\cap R=\mathbb C,\qquad [R:Q_N]=N .
+\]
+The corresponding projections $p$ vary strongly continuously, and common bounds work for all the finite tests above.
+\end{thm}
+
+\begin{proof}
+Fix an integer $l\geq1$. The space of compatible matrices, indices in this interval and choices passing all tests is a closed subspace of a countable product of compact metric spaces and countable discrete spaces, by the proof of Theorem \ref{finite}. It is therefore Polish, and projects continuously onto $I(R)\cap[1,l]$. Taking the countable union proves analyticity. If $I(R)$ is uncountable, choose $l$ giving uncountable image.
+
+On this space the projections vary weakly continuously by their matrix coefficients, hence strongly continuously since they are projections.
+
+Include as further variables a coherent family of unital matrix units in $R$ for the dyadic algebras. Use the complete separable $2$-norm metric on the unit ball of $R$. Require each matrix unit to be fixed by $p$. For each of the countably many $p(u_j)$ and each positive integer $h$ require a rational linear combination of matrix units within $1/h$ in $2$-norm, taking the combination as a discrete choice and using a weak inequality. These are closed conditions by strong continuity and uniform boundedness. The matrix units define an embedding of $R$ onto $Q$ by trace completion and density. Conversely they can be chosen in every $Q$ under consideration, by hyperfiniteness. The embeddings vary continuously by approximation in the domain.
+
+The resulting complete separable metric space $X$ still projects onto $I(R)\cap[1,l]$. In any open subset of $X$ with uncountable image choose $2$ intervals with disjoint closures each meeting the image in an uncountable set. This is possible since all but countably many points of an uncountable subset of the line are condensation points. Inside the open set and the inverse image of each interval choose an open subset of arbitrarily small diameter with closure inside that intersection and still with uncountable image, by a countable open cover. Iterating with diameters tending to zero produces a compact Cantor set in $X$ on which the projection is injective. Its image is the desired $K$, and each discrete choice has finite range on this compact set.
+\end{proof}
+
+The indices in this family are all distinct. For continuous families with the same standard invariant see Bisch, Nicoara and Popa \cite{bnp}. The argument gives no countability conclusion. For the corresponding problems on the index sets and standard invariants we refer to Popa \cite{representations}.
+
+
+\section{Rows and path coordinates}
+
+For the reduction to commuting squares see Popa \cite{reduction}. We use the hypotheses and path identifications of Nicoara \cite{nico}. We recall them, since the identification at the end of each block will matter. Consider a square of finite dimensional algebras with faithful normalized trace
+\[
+ \begin{array}{ccc}
+ A_0&\subset&A_1\\[2pt]
+ \cup&&\cup\\[2pt]
+ D_0&\subset&D_1
+ \end{array}
+\]
+where the letters $D_j$ now denote the lower horizontal tower. The commuting square and nondegeneracy conditions are respectively
+\[
+ E_{A_0}E_{D_1}=E_{D_0}\quad\text{on } A_1,\qquad span(A_0D_1)=A_1.
+\]
+The upper horizontal graph $\Gamma$ and both vertical graphs are connected. All inclusions are Markov, with common horizontal index $N=\|\Gamma\|^2$ and common vertical index $N_{\rm v}>1$. The lower horizontal graph can be disconnected, with the same Markov index on each component.
+
+We continue the square horizontally by the basic construction, with common Jones projections for the $2$ rows, and obtain
+\[
+ \begin{array}{ccccccc}
+ A_0&\subset&A_1&\subset&A_2&\subset&\ldots\\[2pt]
+ \cup&&\cup&&\cup\\[2pt]
+ D_0&\subset&D_1&\subset&D_2&\subset&\ldots
+ \end{array}
+\]
+with each new square again nondegenerate. For the graph planar algebra $P_\Gamma$ put
+\[
+ G_{0k}=(P_\Gamma)_{k+},\qquad
+ G_{1k}=(P_\Gamma)_{k-}.
+\]
+A marking consists of a vertex identification and a choice of orthonormal edge bases, used throughout the path construction of Ocneanu \cite{strings}. We have the identifications
+\[
+ \theta_{ik}:G_{ik}\longrightarrow A_i'\cap A_{i+k},
+ \qquad i=0,1,\quad k\geq0,
+\]
+as in Jones \cite{graph} and Jones and Penneys \cite{jp}. We call $A_0\subset A_1$ with its tower a row. The same conventions apply to any marked row with graph $\Gamma$ and normalized Markov trace.
+
+We use the following 2 facts about rows. The first is the full corner observation of \cite{nico}, with amplification included.
+
+\begin{lem}\label{match}
+Any marked row of graph $\Gamma$ is isomorphic to a full corner, by a projection in the first algebra, of a matrix amplification of any other such row. The isomorphism can be chosen to identify all path coordinates. The tower in the corner is the corner of the tower, with normalized corner trace.
+\end{lem}
+
+\begin{proof}
+Write the 2 algebras of the row being amplified as
+\[
+ \bigoplus_v End(H_v)\ \subset\
+ \bigoplus_w End\left(\bigoplus_v H_v\otimes E_{vw}\right),
+\]
+where the $E_{vw}$ are the marked edge spaces. After tensoring the $H_v$ with a common sufficiently large space we can compress them to any prescribed positive dimensions. The projection is full since no vertex is lost. Paths in the tower then start in the compressed spaces, with no change in any edge space. The minimal projection weights are rescaled by a common scalar, so the Markov trace is the normalized corner trace. The Jones projections use only weight ratios. The relative commutants act on path multiplicities, which proves the assertion for both shadings.
+\end{proof}
+
+We will use operator norms in the graph box spaces. These agree under the isomorphisms of Lemma \ref{match}. The scalar traces of arbitrary elements of a graph box can change with the starting dimensions.
+
+For the second fact write $A_j^{[r]}$ for the entries obtained by continuing vertically above the upper row, with $A_j^{[0]}=A_j$. Each new row is a horizontal tower, with the same horizontal Jones projections. We use the commuting square basic construction and Ocneanu compactness \cite{tokyo}, as in Bisch and C\'aceres \cite{bc}, Bischoff, Charlesworth, Evington, Giorgetti and Penneys \cite{dist} and Nicoara \cite{nico}. Write $B_j$ for the weak closure of the union of column $j$. For $k\geq1$ one has, inside the column limit,
+\[
+ B_i'\cap B_{i+k}=A_i'\cap D_{i+k}
+ \ \subset\ A_i'\cap A_{i+k},\qquad i=0,1.
+\]
+At $k=0$ the relative commutants are scalar. These subspaces of $G_{ik}$ form the marked planar algebra $P$ of the square, with $P_{0k}=P_{k+}$ and $P_{1k}=P_{k-}$. Its elements at row $0$ already commute with every later algebra in the starting column.
+
+\begin{lem}\label{return}
+At every even vertical height $2a$ the row has graph $\Gamma$ and admits a marking for which
+\[
+ \theta^{[2a]}_{ik}(x)=\theta^{[0]}_{ik}(x)
+ \qquad (x\in P_{ik})
+\]
+under the vertical inclusions. This holds simultaneously in all degrees and both shadings, also after matrix amplification and a full compression in the first algebra of the amplified upper row and everything above it.
+\end{lem}
+
+\begin{proof}
+Consider a return after $2$ steps, starting at an even row. Denote the row temporarily by $A_j$, and the next 2 by $B_j,C_j$. The vertical Jones projection $g$ of $A_j\subset B_j$ in $C_j$ is common to all columns, belongs to $C_0$ and has full central support there. Indeed $C_0$ is spanned by $B_0 g B_0$. Simultaneously for all $j$ we have
+\[
+ g C_j g=A_j g,\qquad h\longrightarrow hg.
+\]
+This is the basic construction corner, with its normalized trace, and the identifications preserve the horizontal inclusions and Jones projections. Since $g$ is full in $C_0$, compression keeps every vertex and every edge multiplicity of $C_0\subset C_1$, as in the proof of Lemma \ref{match}. Thus its graph is that of $A_0\subset A_1$. Choose the edge bases in the former by lifting the marking of the corner. Such a lift is obtained by using the same edge bases on the enlarged starting spaces.
+
+An element $x$ of the stationary relative commutant lying in $A_{i+k}$ still belongs to $C_i'\cap C_{i+k}$. Its compression is $xg$, so its coordinates in the 2 rows agree by the full corner identification. Iteration proves the assertion.
+
+For a matrix amplification the relative commutants of the column limits are simply amplified by the identity. Compression by a full projection $p$ in the amplified starting algebra identifies them by $x\to pxp$. Indeed for $U\subset V$ and a full $p\in U$, take a finite family $w_j\in U$ with $\sum_j w_jpw_j^*=1$. The inverse on $(pUp)'\cap pVp$ is $y\to\sum_j w_jyw_j^*$, as is checked by commuting $y$ with $pw_j^*uw_l p$ for $u\in U$. Here one family from the starting finite dimensional algebra suffices at every level. The projection $p$ is full in every later algebra and commutes with the return projections $g$. Lemma \ref{match} therefore gives the same assertion on the compressed rows.
+\end{proof}
+
+
+\section{Long blocks of commuting squares}
+
+We explain how to attach a finite block to a prescribed row. For fixed $i,k$ let $P_{ik,1}$ denote the operator norm unit ball of $P_{ik}$. For a finite dimensional unital algebra $U$ acting by conjugation we put
+\[
+ \Phi_U(z)=\int_{\mathcal U(U)}uzu^*\,du.
+\]
+\begin{lem}\label{avg}
+Let $A\subset B$ be finite tracial von Neumann algebras and let $A_n$ be increasing finite dimensional unital subalgebras generating $A$. For $z\in B$ we have
+\[
+ \int_{\mathcal U(A_n)}uzu^*\,du\longrightarrow E_{A'\cap B}(z)
+\]
+in $2$-norm, uniformly on the unit ball of each fixed finite dimensional subspace of $B$.
+\end{lem}
+
+\begin{proof}
+These are decreasing orthogonal projections on $L^2(B)$. On a bounded input the limit is bounded by the same operator norm, commutes with the union and has the scalar products of $z$ against $A'\cap B$. Uniformity follows by compactness.
+\end{proof}
+
+Normalize the 2 positive Perron--Frobenius vectors $\mu_0,\mu_1$ of the horizontal graph to have Euclidean norm $1$ on their respective sides. Thus the adjacency matrix takes either vector to $\sqrt N$ times the other. We need some control over the traces at the last row of a block.
+
+\begin{defn}\label{block}
+A subfactor planar subalgebra $P\subset P_\Gamma$ satisfies the block condition if for each marked initial row $A$ of graph $\Gamma$, $m\geq1$ and $\varepsilon>0$ there is a finite block of rows ending in a marked row $B$ of graph $\Gamma$ with the following properties.
+\begin{enumerate}
+\item Adjacent rows form nondegenerate commuting squares with compatible normalized traces, horizontal Markov index $N$ and common horizontal Jones projections. The dimensions of $B_0,B_1$ exceed $m$.
+\item In $B_i$ the trace of the central projection of each vertex $v$ differs from $\mu_i(v)^2$ by at most $\min(\varepsilon,1/2)\mu_i(v)^2$, for $i=0,1$.
+\item For $i=0,1$, $0\leq k\leq m$ and $x\in P_{ik,1}$ we have
+\[
+ \|\theta^A_{ik}(x)-\theta^B_{ik}(x)\|_2\leq\varepsilon.
+\]
+\item For the same $i,k$ we have
+\[
+ dist_2\big(\Phi_{B_i}(z),\theta^A_{ik}(P_{ik,1})\big)\leq\varepsilon
+\]
+for every $z\in(A_{i+k})_1$.
+\end{enumerate}
+\end{defn}
+
+Condition 2 gives a constant $c_m$ depending only on $\Gamma,m$ such that
+\[
+ \|x\|\leq c_m\|\theta^B_{ik}(x)\|_2
+ \qquad(x\in G_{ik},\ k\leq m).
+\]
+Indeed a minimal path projection from $v$ to $w$ has trace equal to the central weight of $v$ times $\mu_{i+k}(w)/(N^{k/2}\mu_i(v))$, reading subscripts modulo $2$. This follows by multiplying the minimal projection weight at the endpoint by the starting matrix size at $v$. Taking the smallest of the resulting positive lower bounds proves the estimate.
+
+\begin{prop}\label{stationary}
+Every marked planar algebra of a square of Section $8$ satisfies the block condition, with equality of the initial and final coordinates on $P$ in all degrees.
+\end{prop}
+
+\begin{proof}
+By Lemma \ref{match} identify the prescribed row with a full compression of an amplification of the upper row of the square. Use the same amplification and compression throughout its upward continuation. The commuting square identities pass to the corners by bimodularity of expectations. For nondegeneracy, insert $1=\sum_j w_jpw_j^*$ from the starting algebra between the 2 terms in a spanning product, and compress. The horizontal basic constructions pass to the corners by fullness. The lower row of the original square is only used to produce the uncompressed continuation.
+
+The column limits after compression are corners of the amplified column factors. Their relative commutants are precisely the indicated $\theta^A_{ik}(P_{ik})$ by Section 8. By Lemma \ref{avg} the averages along the even rows converge on the initial row to the corresponding trace expectations, uniformly on the finitely many balls in the statement. These expectations are contractive. Lemma \ref{return} gives the assertion about the coordinates.
+
+To check the central weights, let $V$ be the multiplicity matrix from the original lower to the original upper algebra in column $i$, with rows indexed by the lower vertices. At even height $2a$ the vector of matrix sizes in the corner is
+\[
+ (V^tV)^a h,
+\]
+where $h$ is the size vector of $A_i$. Indeed the upward multiplicities alternate between $V^t$ and $V$ and compression preserves them. The matrix $V^tV$ is irreducible with positive diagonal by vertical connectivity. Its Perron--Frobenius vector is $\mu_i$, since the original upper minimal projection weights are proportional to $\mu_i$ by the horizontal Markov property and are an eigenvector by the vertical Markov property. The size vector, normalized in Euclidean norm, therefore tends to $\mu_i$. The minimal projection weights at the even rows are proportional to $\mu_i$. Hence the central weights tend to the squares $\mu_i(v)^2$. As the vertical index exceeds $1$, the sizes grow without bound. A sufficiently high even row now meets all the requirements.
+\end{proof}
+
+We give a second formulation of the block condition. It uses only one starting row and ordinary linear maps on the graph boxes. For a fixed marked row $A$ and a marked extension to a row $B$ with the same graph as in condition 1, use the map
+\[
+ T_{ik}^{AB}=(\theta^B_{ik})^{-1} \Phi_{B_i}\theta^A_{ik}:G_{ik}\to G_{ik}.
+\]
+It is well defined since the average in $B_{i+k}$ takes values in $B_i'\cap B_{i+k}$. Write $\Pi^A_{ik}$ for the orthogonal projection onto $P_{ik}$ in the scalar product given by the trace of row $A$. This is a trace preserving conditional expectation. In particular its scalar product uses the initial weights, which need not be the limiting central weights in condition 2. On $P_{ik}$ itself the trace is independent of the row. Indeed successive normalized right caps compute the expectation onto $A_i$ and end in the scalar zero box, so that
+\[
+ E_{A_i}(\theta^A_{ik}(x))=\tau_P(x)1\qquad (x\in P_{ik}).
+\]
+Here $\tau_P$ is the normalized closure in $P$.
+
+\begin{thm}\label{transfer}
+Fix any one marked row $A$ of graph $\Gamma$. A subfactor planar subalgebra $P\subset P_\Gamma$ satisfies the block condition if and only if there are finite extensions to marked rows $B$ of graph $\Gamma$ with commuting squares as in condition $1$ of Definition \ref{block}, dimensions tending to infinity, central weights tending to $\mu_i(v)^2$ and
+\[
+ T^{AB}_{ik}\longrightarrow \Pi^A_{ik}
+\]
+in every graph box. One can use the composed square for each extension.
+\end{thm}
+
+\begin{proof}
+First keep $A$ fixed. Suppress the indices and let $E$ denote the trace expectation from $A_{i+k}$ onto $\theta^A(P_{ik})$. It is obtained by averaging over $A_i$ and then using $\Pi^A_{ik}$. Write $U=\Phi_{B_i}$ in the last row. Since $U \Phi_{A_i}=U$, convergence in the statement means
+\[
+ \|Uz-\theta^B((\theta^A)^{-1}Ez)\|_2\longrightarrow0
+ \qquad (z\in(A_{i+k})_1)
+\]
+uniformly, using the norm comparison of Section 9. On $z=\theta^A(x)$ with $x\in P_{ik,1}$ this implies $\|Uz\|_2\to\|z\|_2$, by independence of the trace on $P$. Orthogonality gives $\|Uz-z\|_2\to0$, proving condition 3 and then condition 4.
+
+Conversely, condition 3 gives $\|(1-U)w\|_2\leq\varepsilon$ on the unit ball of $\theta^A(P_{ik})$. Thus $\|EUz-Ez\|_2\to0$ uniformly on the initial ball, by pairing with this fixed finite dimensional space, where $E$ is extended to the final row by trace expectation. Condition 4 gives $\|Uz-EUz\|_2\to0$. Use condition 3 once more to obtain the displayed convergence.
+
+It remains to change the starting row. Amplification by a fixed matrix algebra leaves the maps $T^{AB}$ unchanged, since averaging over the added matrix factor takes its normalized trace. By Lemma \ref{match} it suffices to compress all rows by a fixed full projection $p\in A_0$, writing $t=\tau(p)$. All commuting square and spanning conditions pass to this compression as in Proposition \ref{stationary}. We first check the central weights after compression. In degree zero apply $T^{AB}_{i0}\to \Pi^A_{i0}$ to the coordinates of $E_{Z(A_i)}(p)$. Since $\Phi_{B_i}=\Phi_{B_i}\Phi_{A_i}$ and $P_{i0}=\mathbb C$, we get $\|\Phi_{B_i}(p)-t1\|_2\to0$. Thus for a central vertex projection $q$ of $B_i$,
+\[
+ \tau(pq)=\tau(\Phi_{B_i}(p)q)=t\tau(q)+o(1).
+\]
+The normalized central weights in the corner therefore converge to $\mu_i(v)^2$ as required.
+
+For $z\in(pA_{i+k}p)_1$ let $w=Ez/t$. This is a contraction, since $E(p)=t1$. Indeed the right closure gives $E_{A_i}(x)=\tau(x)1$ for $x\in\theta^A(P_{ik})$, so $\tau(px)=t\tau(x)$. By the same identity $pw$ is the trace expectation of $z$ onto $p\theta^A(P_{ik})$. Condition 3 passes to the corner by the bound $t^{-1/2}$ for compression in normalized $2$-norm. To check condition 4, approximate $w$ in $2$-norm by $w_B\in\theta^B(P_{ik,1})$ using condition 3. Then
+\[
+ \|U(z-pw)\|_2
+ \leq\|Uz-Ez\|_2+\|w-w_B\|_2+
+       \|\Phi_{B_i}(p)w_B-tw\|_2\longrightarrow0.
+\]
+Every contraction in the final corner commutant is $py$ for a contraction $y\in B_i'\cap B_{i+k}$ by fullness. Pairing $z-pw$ with $py$ in the corner therefore gives an error bounded by $t^{-1}\|U(z-pw)\|_2$. Taking $py$ to be half the corner average of $z-pw$ proves that this average tends to zero in $2$-norm. Also $pw$ is close to $pw_B$ in the corner commutant, proving condition 4. All estimates are uniform on the finitely many balls under consideration. The corner dimensions still tend to infinity since $t$ is fixed, the number of vertices is fixed and the vertex weights are bounded below. This finishes the change of row.
+\end{proof}
+
+
+We will also need to know that concatenating such blocks produces a Jones tower horizontally. Here we may forget how the individual blocks were chosen.
+
+\begin{lem}\label{rows}
+Consider increasing rows $A^n_0\subset A^n_1\subset\ldots$ as above with nondegenerate commuting squares, common horizontal index $N$, compatible normalized traces and common horizontal Jones projections. Put $B_j=(\bigcup_n A^n_j)''$ in the tracial limit. If $B_0,B_1$ are ${\rm II_1}$-factors, then the $B_j$ form their Jones tower of index $N$.
+\end{lem}
+
+\begin{proof}
+For each $j\geq1$ the expectation from $B_j$ to $B_{j-1}$ restricts on each row to the given horizontal expectation, by the commuting squares. A finite right basis of the first row at this step stays a basis in every row, by applying the expansion to products of elements of the old right algebra with elements of the new left algebra. It stays a basis in the limit by normality. The Jones projection $e_j$ commutes with $B_{j-1}$, satisfies the Markov trace identity and has
+\[
+ e_j B_{j+1}e_j=B_{j-1}e_j.
+\]
+Indeed the corner identities hold row by row and pass to bounded strong limits, since $x\to xe_j$ on $B_{j-1}$ is a normal faithful representation. The basis sum is $1$, giving $B_{j+1}=span(B_je_jB_j)$ by inserting the sum on each side and using the corner identity. In particular $B_{j+1}e_j=B_je_j$. The unitary $L^2(B_j)\to L^2(B_{j+1})e_j$ induced by $x\to\sqrt N\,xe_j$ intertwines the left actions and carries the projection onto $L^2(B_{j-1})$ to left multiplication by $e_j$, by the compression identity on each row. This left representation is faithful by the basis sum. It identifies the basic construction and gives the index by the Markov trace. Induction gives the assertion.
+\end{proof}
+
+The proof also shows that the normalized left cap of an element in the starting relative commutant of a row is computed by the same basis sum in every later row where it still belongs to the relative commutant. For right caps the corresponding assertion follows from the commuting squares.
+
+\section{Limits and intersections}
+
+In a finite dimensional normed space write $d(V,W)$ for the Hausdorff distance between the unit balls of 2 subspaces. This gives the usual topology of subspaces, equivalently norm convergence of their orthogonal projections for any fixed Hilbert space structure. We always use the operator norm of the graph box for $d$.
+
+Suppose that $P^{(n)}$ are subfactor planar subalgebras satisfying the block condition and $P^{(n)}_{ik}\to P_{ik}\subset G_{ik}$ in each degree and shading. The spaces $P_{ik}$ form a subfactor planar algebra. Indeed every fixed tangle is a continuous multilinear map between finite dimensional graph spaces. Approximate each argument by members of $P^{(n)}$ and pass to the limit. The zero boxes are scalar and sphericality passes to the limit by the 2 closures. Positivity and faithfulness follow from the faithful graph closure with positive vertex weights.
+
+\begin{lem}\label{closed}
+The limit $P$ satisfies the block condition.
+\end{lem}
+
+\begin{proof}
+Given $m,\varepsilon$, take $n$ so large that $d(P^{(n)}_{ik},P_{ik})<\varepsilon/3$ for both shadings and $k\leq m$. Use a block for $P^{(n)}$ with tolerance $\varepsilon/3$. Replacing a contraction in $P$ by one in $P^{(n)}$ at both ends costs at most $2\varepsilon/3$ in condition 3, since the path maps are isometric. In condition 4 replacing the approximating contraction costs at most $\varepsilon/3$.
+\end{proof}
+
+We now realize any $P$ satisfying the block condition. Choose any initial marked row $A^1$ with graph $\Gamma$. Given $A^n$, apply Definition \ref{block} with $m=n$ and $\varepsilon=2^{-n}$ to get the next marked row $A^{n+1}$. In taking the column limits $B_j$ we keep just these endpoints. Commuting squares and the spanning property are preserved by composition. At fixed $i,k$ write $\theta_n$ for the path identification at row $A^n$.
+
+\begin{lem}\label{survive}
+For each $x\in P_{ik}$ the sequence $\theta_n(x)$ converges in $2$-norm in $B_{i+k}$. Its limit gives an isometric $*$-homomorphism
+\[
+ \Theta_{ik}:P_{ik}\longrightarrow B_i'\cap B_{i+k}.
+\]
+The convergence is uniform on the unit ball of $P_{ik}$.
+\end{lem}
+
+\begin{proof}
+For $\|x\|\leq1$ and $n\geq k$ we have by condition 3
+\[
+ \|\theta_{n+1}(x)-\theta_n(x)\|_2\leq 2^{-n}.
+\]
+The operator norm balls are complete in $2$-norm, with multiplication continuous on them. Thus the limit is a $*$-homomorphism. By trace independence in Section 9 we have $\|\theta_n(x)\|_2^2=\tau_P(x^*x)$ for every $n$. Thus the limit is faithful and hence isometric. It commutes with all earlier starting algebras, which generate $B_i$.
+\end{proof}
+
+We next use condition 4 to exclude additional relative commutants.
+
+\begin{prop}\label{onto}
+The maps $\Theta_{ik}$ are onto for both shadings and all $k\geq0$. In particular $B_0,B_1$ are hyperfinite ${\rm II_1}$-factors.
+\end{prop}
+
+\begin{proof}
+Fix a contraction $z$ in a row of column $i+k$. For all sufficiently large $n$, condition 4 gives a contraction $x_n\in P_{ik}$ with
+\[
+ \|\Phi_{A^{n+1}_i}(z)-\theta_n(x_n)\|_2\leq 2^{-n}.
+\]
+The remaining error is controlled in $2$-norm by Lemma \ref{survive}. Thus
+\[
+ \|\Phi_{A^{n+1}_i}(z)-\Theta_{ik}(x_n)\|_2
+ \leq 2^{-n}+\sum_{j\geq n}2^{-j}.
+\]
+By Lemma \ref{avg} the expectation of $z$ onto $B_i'\cap B_{i+k}$ belongs to the compact image of the unit ball. The row contractions are $2$-norm dense in the limit ball, proving surjectivity. For $k=0$ we obtain scalar centers. The 2 algebras are infinite dimensional by the size requirement on each block and hyperfinite by construction.
+\end{proof}
+
+We can now prove Theorem B.
+
+\begin{thm}\label{real}
+Let $\Gamma$ be a finite connected bipartite graph. A limit in $P_\Gamma$ of marked planar algebras of commuting squares as in Section $8$ with upper graph $\Gamma$ is realized by a subfactor $Q\subset R$ of index $N=\|\Gamma\|^2$. More generally this holds for every subfactor planar subalgebra of $P_\Gamma$ satisfying the block condition.
+\end{thm}
+
+\begin{proof}
+By Proposition \ref{stationary} each marked planar algebra in the sequence satisfies the block condition, and by Lemma \ref{closed} so does the limit. We can therefore start with any $P$ satisfying the block condition. By Lemma \ref{survive} and Proposition \ref{onto} we have
+\[
+ P_{ik}\simeq B_i'\cap B_{i+k},\qquad i=0,1,\quad k\geq0,
+\]
+via the maps $\Theta_{ik}$.
+
+Lemma \ref{rows} now gives the Jones tower of $Q=B_0\subset B_1=R$. It remains to check the planar operations. The 2 inclusions, products, adjoints and Jones projections agree in each row in the path coordinates, so agree in the limit. The right caps agree since the horizontal trace expectations restrict to those of each row. For the left cap take a basis for $A^1_1$ over $A^1_0$. This is a basis in every row and in $B_1$ over $B_0$. Its normalized basis sum on $\theta_n(x)$ is the row left cap followed by inclusion, by \cite{jp}. Pass to the $2$-norm limit in this fixed finite sum and use the uniqueness theorem of Jones and Penneys \cite{jp}. This also proves extremality since the limiting planar algebra is spherical.
+\end{proof}
+
+We now turn to the realization of intersections.
+
+For squares as in Section 8 the assertion about intersections already follows from Theorem \ref{real} and Nicoara's result in \cite{nico}. Indeed each finite intersection is realized by a commuting square with the prescribed upper graph. The direct sum of starting spaces in that construction uses the given edge identifications. The finite intersections stabilize in each box by finite dimensionality, giving the result by a diagonal choice.
+
+For limits of squares there is a difficulty with this argument. Intersections of converging subspaces can be strictly smaller in the limit than the intersection of the limits. We use successive averages to prove Theorem C.
+
+\begin{thm}\label{intersection}
+In the planar algebra $P_\Gamma$ of a fixed finite connected bipartite graph, the class of subfactor planar subalgebras satisfying the block condition is closed under limits and arbitrary nonempty intersections. All its members have hyperfinite realizations. In particular this holds for nonempty intersections of limits of marked planar algebras of commuting squares as in Section $8$.
+\end{thm}
+
+\begin{proof}
+Closure under limits follows from Lemma \ref{closed} and the realization assertion from Theorem \ref{real}. By Proposition \ref{stationary} the class contains the marked planar algebras of the indicated squares. It remains to check the block condition for an intersection.
+
+Fix the initial row $A$, $m\geq1$ and $\varepsilon>0$. Write $P$ for the intersection. For both shadings and all $k\leq m$ choose a common finite list $P^{(1)},\ldots,P^{(r)}$ from the family such that
+\[
+ P_{ik}=\bigcap_{j=1}^r P^{(j)}_{ik}.
+\]
+Indeed while an intersection is too large we can lower its dimension by adding one member. In each of these finitely many boxes write $\mathcal B_j$ for the unit ball of $P^{(j)}_{ik}$ and $\mathcal B$ for that of $P_{ik}$. By compactness choose $\gamma>0$ such that in every such box
+\[
+ y\in \mathcal B_r,\qquad dist(y,\mathcal B_j)<\gamma\quad(1\leq j\leq r)
+ \quad\Longrightarrow\quad dist(y,\mathcal B)<\varepsilon/4 .
+\]
+These distances are in operator norm.
+
+Use $L$ successive repetitions of the list of $r$ blocks, attaching each to the preceding final row, with the same tolerance $\eta$ throughout. Choose $L$ large and then $\eta>0$ small so that
+\[
+ r c_m (3\eta+L^{-1/2})<\gamma,\qquad (2Lr+2)\eta<\varepsilon/2 .
+\]
+Here $c_m$ is the constant of Section 9. Denote the endpoint rows by $A^0=A,A^1,\ldots,A^{Lr}=B$ and their path maps by $\theta_b$. Conditions 1 and 2 hold. Since $P$ is contained in every member, the error in condition 3 is at most $Lr\eta$.
+
+Fix $i,k$ as above and a contraction $z\in A^0_{i+k}$. Put $z_0=z$ and $z_b=\Phi_{A^b_i}(z)$ for $b\geq1$. These averages are decreasing orthogonal projections applied to $z$ in the last row. In particular $z_b=\Phi_{A^b_i}(z_{b-1})$ and
+\[
+ \sum_{b=1}^{Lr}\|z_b-z_{b-1}\|_2^2\leq1.
+\]
+There is a repetition, possibly depending on $z$, with all $r$ differences at most $L^{-1/2}$. Write its steps as $b=a+j$, $1\leq j\leq r$. By condition 4 on the input $z_{b-1}$ choose $y_j\in \mathcal B_j$ with
+\[
+ \|z_b-\theta_{b-1}(y_j)\|_2\leq\eta,\qquad
+ \|z_b-\theta_b(y_j)\|_2\leq 2\eta,
+\]
+where the second estimate uses condition 3. Compare consecutive choices in their common row. For $1\leq j<r$ this gives
+\[
+ \|\theta_{a+j}(y_j-y_{j+1})\|_2\leq 3\eta+L^{-1/2}.
+\]
+By condition 2 the distances $\|y_j-y_{j+1}\|$ are bounded by $c_m$ times the right hand side. Hence $y_r$ is within $\gamma$ of each $\mathcal B_j$. We obtain $x\in \mathcal B$ satisfying
+\[
+ \|z_{a+r}-\theta_{a+r}(x)\|_2\leq 2\eta+\varepsilon/4.
+\]
+All further averages in the last row are contractions and fix the terminal copy $\theta_{Lr}(x)$ since it commutes with $B_i$. By condition 3 the copies of $x$ in any 2 of the rows differ by at most $Lr\eta$. Thus
+\[
+ \|\Phi_{B_i}(z)-\theta_0(x)\|_2\leq 2\eta+\varepsilon/4+2Lr\eta<\varepsilon .
+\]
+This is condition 4 for the entire block.
+\end{proof}
+
+Theorem \ref{intersection} allows any succession of limits and intersections.
+
+We give 2 variants. The first is a criterion that can be used without choosing a family in advance.
+
+\begin{cor}\label{separate}
+Let $P$ be a subfactor planar subalgebra of $P_\Gamma$. Suppose for each positive box and each vector outside the box of $P$ there exists a marked commuting square as in Section $8$ whose planar algebra contains $P$ and excludes that vector. Then $P$ has a hyperfinite realization.
+\end{cor}
+
+\begin{proof}
+When such vectors exist take the intersection of all the indicated planar algebras. The positive boxes are exactly the prescribed ones. Rotation gives the same conclusion for the negative boxes, so Theorem \ref{intersection} applies. If there are no such vectors, the whole graph planar algebra has scalar zero boxes on each side. Thus the graph has one vertex on either side, with say $d$ edges. In this case take $Q\subset R=M_d(\mathbb C)\otimes Q$ by $x\to1\otimes x$, with $N=d^2$.
+\end{proof}
+
+For the second variant one may forget the markings altogether. Agreement through degree $n$ means $*$-isomorphisms of the box spaces through that degree respecting the operations of tangles whose input and output degrees are in this range.
+
+\begin{thm}\label{abstract}
+Let $P$ be a subfactor planar algebra. Suppose for each $n$ its truncation through degree $n$ agrees with that of a commuting square as in Section $8$, with upper graph in a fixed finite list. Then $P$ has a hyperfinite realization.
+\end{thm}
+
+\begin{proof}
+Pass to a subsequence with a common upper graph and choose arbitrary markings. For each fixed box the maps from $P$ into the corresponding graph box are eventually isometric $*$-homomorphisms. By finite dimensionality and diagonal selection they converge along a common subsequence. For each fixed tangle its compatibility holds eventually, so the limiting maps give a planar embedding. Isometricity gives convergence of the image balls. Apply Theorem \ref{real}.
+\end{proof}
+
+The finite list condition holds in particular with a fixed index and a bound on the number of vertices of the upper graph, since the edge multiplicities are bounded by the graph norm. This condition makes no reference to the vertical indices or to the sizes of the starting matrix blocks.
+
+\section{Diagonal planar algebras}
+
+We compare limits and intersections in the marked examples of Nicoara \cite{nico}. Use the graph with $2$ vertices and $d$ edges, so that $N=d^2$, and mark a group $G$ by a generating list $g_0=1,g_1,\ldots,g_{d-1}$. For a word $\alpha=(i_1,\ldots,i_n)$ on the labels put
+\[
+ w_G(\alpha)=\prod_{j=1}^n g_{i_j}^{(-1)^{j-1}} .
+\]
+Write $P(G)$ for the untwisted diagonal planar algebra in these coordinates. By Bisch, Das and Ghosh \cite{diag} and the path computation in \cite{nico}, its positive boxes are
+\[
+ P(G)_{0n}=span\{E_{\alpha\beta}\mid w_G(\alpha)=w_G(\beta)\}
+ \ \subset\ M_d(\mathbb C)^{\otimes n}.
+\]
+Here $E_{\alpha\beta}$ are the usual matrix units. For example $E_{(i,0,j),(l,0,0)}$ belongs to the third box precisely when $g_i g_j=g_l$. More generally a comparison with the path consisting entirely of zero labels tests a relation. It is important here to keep the edge bases, since one needs to recognize the individual matrix units.
+
+For any countable group hyperfinite realization is already known, by using an outer action on $R$ in the diagonal inclusion. We ask which realizations are possible in the given graph. We allow all squares satisfying the hypotheses of Section 8. In particular we make no assumption on the lower inclusion beyond those hypotheses.
+
+\begin{lem}\label{diagonals}
+If the first positive box of a marked square contains the diagonal algebra of $M_d(\mathbb C)$, its marked planar algebra is $P(G)$ for some $G$ admitting a faithful finite dimensional unitary representation.
+\end{lem}
+
+\begin{proof}
+Write the upper row as $A\otimes1\subset A\otimes M_d(\mathbb C)$ with $A$ a full matrix algebra, and the lower row as $D\otimes1\subset D_1$. The hypothesis and compactness give $1\otimes E_{ii}\in D_1$ for every $i$. Thus, using these projections on either side, we can write
+\[
+ D_1=\bigoplus_{ij} S_{ij}\otimes E_{ij},\qquad S_{ij}\subset A.
+\]
+We have $S_{ii}=D$ by the commuting square expectation and the inclusion of $D\otimes1$. Also $S_{ij}^*=S_{ji}$ and $S_{ij}S_{jl}\subset S_{il}$, with products of spaces denoting linear spans.
+
+Nondegeneracy gives $AS_{ij}=A$ for all $i,j$. Thus $S_{ji}S_{ij}$ is an ideal of $D$ with full support, hence is $D$. Indeed a projection annihilated on the right by $S_{ij}$ is annihilated by $A$. It follows that
+\[
+ S_{ij}S_{jl}=S_{il},
+\]
+by multiplying $S_{il}$ on the left by $S_{ij}S_{ji}$. In particular $S_{ij}=U_iU_j^*$ with $U_i=S_{i0}$ and $U_0=D$.
+
+Consider the group of $D$-bimodule subspaces $U\subset A$ satisfying $UU^*=U^*U=D$, with multiplication as above. The identity is $D$ and the inverse is the adjoint. This group acts faithfully on $C=D'\cap A$ by automorphisms. Indeed choose $s_l\in U$ with $\sum_l s_ls_l^*=1$. For a basis $t_l$ of $U$, take $s_l=(\sum_j t_jt_j^*)^{-1/2}t_l$, using $UU^*=D$ for invertibility. For $x\in C$ put
+\[
+ \phi_U(x)=\sum_l s_lxs_l^*.
+\]
+For every $s\in U$ we have $\phi_U(x)s=sx$ since $s_l^*s\in D$. This identity determines $\phi_U(x)$ uniquely and shows that it commutes with $D$, by using $as$ for $a\in D$. It also proves multiplicativity and $\phi_{UV}=\phi_U\phi_V$. The formula preserves adjoints. If $\phi_U$ is trivial then $U\subset C'\cap A=D$ by the double commutant theorem in the full matrix algebra, hence $U=D$ by fullness. Automorphisms of $C$ are unitary for the scalar product obtained by summing the ordinary matrix traces over its summands.
+
+Let $G$ be the subgroup generated by the $U_i$, with these generators. Write $U_\alpha=w_G(\alpha)$. In the horizontal tower $A_n=A\otimes M_d(\mathbb C)^{\otimes n}$ we claim
+\[
+ D_n=\bigoplus_{\alpha\beta} U_\alpha U_\beta^*\otimes E_{\alpha\beta}.
+\]
+It holds at $n=1$. To pass to $n+1$ use $D_{n+1}=D_ne_nD_n$ with $e_n=N^{-1/2}\sum_{ij}E_{ij}\otimes E_{ij}$ on the last $2$ factors. The nonzero products of matrix units are
+\[
+ (E_{\alpha,\gamma i}\otimes 1)e_n(E_{\gamma j,\beta}\otimes 1)
+ =N^{-1/2} E_{\alpha i,\beta j},
+\]
+where $\gamma$ has length $n-1$. The products of the corresponding coefficient spaces are
+\[
+ U_\alpha U_{\gamma i}^* U_{\gamma j} U_\beta^*
+ = U_{\alpha i} U_{\beta j}^*,
+\]
+by cancellation and alternation. This proves the claim. A group element $U$ contains $1$ precisely when $U=D$, since $U^*U=D$. Thus $A_0'\cap D_n$ is exactly the box of $P(G)$ displayed above. Rotation gives the other shading.
+\end{proof}
+
+Conversely, given a faithful finite dimensional unitary representation of a marked group $G$, adjoin a trivial summand to get a representation $u$ in which only the identity is scalar. For $A=M_{\dim u}(\mathbb C)$ and $W=\sum_i u_{g_i}\otimes E_{ii}$ use the lower row
+\[
+ \mathbb C\subset W(1\otimes M_d(\mathbb C))W^*.
+\]
+This is the construction of \cite{nico} with $u$ in place of the regular representation. The expectation onto $A$ is scalar on the lower right algebra and the coefficient spaces $\mathbb C u_{g_i}u_{g_j}^*$ give nondegeneracy. All inclusions are between full matrix algebras, with the required indices. The vertical index is at least $4$ since we adjoined a trivial summand. In the lemma the group of spaces generated by $\mathbb C u_{g_i}$ is exactly $G$.
+
+\begin{thm}\label{diagonal}
+For the marked planar algebra $P(G)$ the following hold in the graph with $2$ vertices and $d$ edges.
+\begin{enumerate}
+\item It comes from a square if and only if $G$ embeds into some $U_l$.
+\item It is an intersection of planar algebras of squares if and only if $G$ is residually finite.
+\item It is a limit of planar algebras of squares if and only if $G$ is a limit of finite marked groups.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+The marked boxes determine the relations. Every word can be put in alternating form by inserting $g_0=1$, and compared with the all-zero word of the same length. Thus equality of the boxes gives a marked isomorphism of groups. Lemma \ref{diagonals} and its converse give the first assertion.
+
+In an intersection giving $P(G)$ every member contains the diagonal in the first box. By the lemma it is $P(H)$ for a finitely generated linear group $H$. A relation holds in $G$ precisely when it holds in all these groups. Hence the maps on generators give homomorphisms from $G$ onto these groups with trivial common kernel. By Malcev's theorem \cite{mal} each $H$ is residually finite, so $G$ is residually finite. The converse follows by using the finite quotients, as in \cite{nico}.
+
+For limits we must first arrange the diagonal hypothesis of the lemma. Take a self-adjoint diagonal matrix with distinct eigenvalues in the limiting first box. It is a limit of self-adjoint elements in the approximating first boxes. Their spectral projections converge to the coordinate projections and eventually have rank one. Thus by changes of edge bases tending to the identity we can assume the approximating first boxes contain the diagonal. Indeed choose normalized eigenvectors with positive inner product against the corresponding coordinate vectors. The change on every fixed graph box tends to the identity by the tensor path description.
+
+By the lemma the new approximants are $P(H_n)$ with $H_n$ residually finite. In a fixed degree only finitely many subspaces are spanned by subsets of the matrix units. Thus convergence gives eventual equality in each box, which gives convergence of marked groups, namely eventual agreement on each finite list of word relations. For each $n$ choose a finite quotient of $H_n$ preserving the nontriviality of all nonidentity words of length at most $n$, using a finite product of quotients. The resulting finite marked groups converge to $G$. Conversely convergence of marked groups gives eventual equality in each positive box, and hence also in each negative box by rotation. This proves the last assertion.
+\end{proof}
+
+The limit assertion is unchanged even if we allow repeated intersections and limits. We use the terminology of Vershik and Gordon \cite{vg}. Say that a marked group is locally embeddable into finite groups, or LEF, if it is a limit of finite marked groups in the above sense.
+
+\begin{prop}\label{stable}
+Let $\mathcal C$ be the smallest class of subfactor planar subalgebras of the graph with $2$ vertices and $d$ edges containing the marked squares and closed under limits and arbitrary nonempty intersections. Then
+\[
+ P(G)\in\mathcal C\quad\Longleftrightarrow\quad G\text{ is LEF}
+\]
+for each group with the given number of labels.
+\end{prop}
+
+\begin{proof}
+One implication follows from Theorem \ref{diagonal}. For the converse consider the class of planar algebras with the following property in every orthonormal edge basis. Whenever their first positive box contains the diagonal in that basis, they are $P(H)$ in that basis for some LEF group $H$. This class contains the squares by Lemma \ref{diagonals} and Malcev's theorem.
+
+It is closed under limits. Indeed in any basis giving the diagonal hypothesis in the limit, use the spectral projections as in Theorem \ref{diagonal}. The approximants in their adjusted bases are $P(H_n)$ with $H_n$ LEF. The relations of each bounded length eventually stabilize since the boxes are coordinate spaces. The words eventually equal to $1$ form a normal subgroup of the free group on the labels other than $0$. The quotient $H$ has the required boxes and is LEF by diagonal selection of finite marked approximations.
+
+The class is also closed under intersections. In any basis giving the diagonal hypothesis, every member is $P(H_a)$ with $H_a$ LEF. The intersection is $P(H)$ for the subgroup of $\prod_a H_a$ generated by the common marked tuples, since equality of words is tested in every coordinate. To preserve the relations and nonrelations of length at most $n$, choose finitely many coordinates detecting all the nonrelations of that length or less. Use a finite marked approximation in each of these coordinates and take the subgroup of their product generated by the marked tuples. If there are no nonrelations use the trivial group. Thus $H$ is LEF. Applying the property to the given basis of $P(G)$ finishes the proof.
+\end{proof}
+
+We now pass from exact diagonal relations to the $2$-norm condition of Section 9. We use the matrix formulation of hyperlinearity, see Pestov \cite{pestov}. For a marked group as above this asks for unitary matrices $u_0=1,u_1,\ldots,u_{d-1}$ of a common size tending to infinity such that for every word $w$ in the generators and their inverses,
+\[
+ tr(w(u))\ \longrightarrow\
+ \begin{cases}1& w(g)=1,\\0& w(g)\ne1.\end{cases}
+\]
+Indeed the first line is equivalent to convergence to $1$ in normalized $2$-norm. Evaluating a chosen representative word of each element gives the usual approximate multiplication formulation. Conversely approximate multiplication on increasing finite sets gives these word limits.
+
+We can now prove Theorem D.
+
+\begin{thm}\label{micro}
+Let $G$ be a group generated by $g_0=1,g_1,\ldots,g_{d-1}$, and consider its diagonal planar algebra $P(G)$ in the graph with $2$ vertices and $d$ edges. In these coordinates the $2$ conditions in each row are equivalent.
+\begin{center}
+\normalfont
+\begin{tabular}{@{}l@{\quad}|@{\quad}l@{}}
+ \textbf{Planar algebra} $P(G)$ & \textbf{Group} $G$\\[2pt]
+ \hline
+ \rule{0pt}{11pt}One commuting square & Embedding into some $U_l$\\
+ Intersection of commuting square planar algebras & Residual finiteness\\
+ Limit of commuting square planar algebras & Limit of finite marked groups\\
+ Block condition & Hyperlinearity
+\end{tabular}
+\end{center}
+The squares are as in Section $8$ and the groups are marked by the given list of generators.
+\end{thm}
+
+\begin{proof}
+The first $3$ equivalences follow from Theorem \ref{diagonal}. For the last one use Theorem \ref{transfer} with $A_0=\mathbb C$, $A_1=M_d(\mathbb C)$. A final row has the form $B_0=M_b(\mathbb C)$, $B_1=M_b(\mathbb C)\otimes M_d(\mathbb C)$. In the marked coordinates the inclusion of $A_1$ is
+\[
+ x\longrightarrow W(1\otimes x)W^*,\qquad W=(W_{ij})\in U_{bd},
+\]
+with $b$ by $b$ blocks. The commuting square gives $\sum_r W_{ri}W_{rj}^*=1$ for $i=j$ and $0$ otherwise by taking the partial trace of the image of $E_{ij}$. Thus $\overline W=(W_{ij}^*)_{ij}$ is unitary as well. Here the bar takes adjoints of blocks without transposing their positions.
+
+In degree $k$ the vertical inclusion is conjugation on $1\otimes M_d(\mathbb C)^{\otimes k}$ by
+\[
+ W^{(k)}=W_{01}\overline W_{02}W_{03}\ldots,
+\]
+with $k$ alternating factors, leg $0$ denoting $M_b(\mathbb C)$. Indeed this extends the preceding inclusion, since the last factor commutes with the old inputs. The last 2 factors fix the subspace $\mathbb C^b\otimes\mathbb C\Omega_d$ pointwise on the relevant legs, by row unitarity of $W$ or $\overline W$. Hence the last Jones projection is preserved. The claim follows by generation of the horizontal tower.
+
+For a diagonal $W=\sum_j u_j\otimes E_{jj}$ the positive map of Theorem \ref{transfer} is therefore
+\[
+ T_{0k}^{AB}(E_{\alpha\beta})=
+ tr(u_\alpha u_\beta^*) E_{\alpha\beta},\qquad
+ u_\alpha=u_{i_1}u_{i_2}^*u_{i_3}\ldots .
+\]
+The negative map has the same formula starting with $u_{i_1}^*$ and alternating. Indeed the word on the extra first leg contributes an outer conjugation by $u_j$ which disappears in the partial trace over $B_1$. The negative boxes of $P(G)$ are given by equality of the corresponding words starting with inverse letters, by rotation, or by prefixing the same first letter on both paths in the positive formula.
+
+Suppose first that $G$ is hyperlinear. Use these diagonal $W$ with the approximating matrices. They give nondegenerate commuting squares since the coefficients $u_i u_j^*$ are unitaries. The trace limits give exactly the 2 coordinate projections onto $P(G)$ in every degree, and both vertices have weight $1$ on their respective sides. Theorem \ref{transfer} applies.
+
+Conversely, take the extensions of Theorem \ref{transfer}. The first box of $P(G)$ contains all $E_{ii}$. Hence condition 3 gives
+\[
+ \|[W,1\otimes E_{ii}]\|_2\longrightarrow0
+ \qquad(0\leq i<d).
+\]
+Dropping the off-diagonal blocks costs $o(1)$ in normalized $2$-norm. The remaining diagonal contractions can be replaced by unitaries $u_i$ at cost $o(1)$, by extending their polar parts and using $(1-t)^2\leq1-t^2$ for $0\leq t\leq1$. This replacement has the same cost for $\overline W$. Telescoping in the product for $W^{(k)}$ shows that the maps in every fixed degree change by $o(1)$, since partial trace is contractive in $2$-norm. We are reduced to the diagonal formula.
+
+Replacing every $u_i$ by $u_i u_0^*$ leaves $u_\alpha u_\beta^*$ unchanged for equal length words. With the new $u_0=1$, compare an alternating word with the all-zero word. The limiting projection coefficient is $1$ for a relation and $0$ otherwise. Inserting zero letters gives all group words, proving hyperlinearity.
+\end{proof}
+
+Thus in passing from limits of stationary examples to the block condition we pass from exact relations on each finite list to relations up to arbitrarily small error in normalized $2$-norm.
+
+
+All members of $\mathcal C$ have hyperfinite realizations by Sections 9--10. We give examples showing the successive distinctions. They all have labels $1,s,a$, hence index $9$.
+
+\begin{cor}
+For the lamplighter group $G=\mathbb Z_2\wr\mathbb Z$, the marked planar algebra $P(G)$ is an intersection of planar algebras of squares but does not come from a single square in the given graph.
+\end{cor}
+
+\begin{proof}
+Take $s$ to be the shift and $a$ the switch at $0$. The maps to $\mathbb Z_2\wr\mathbb Z_m$ obtained by reducing the shift modulo $m$ and adding the switches in each residue class separate points. Indeed a given finite support is separated for all sufficiently large $m$. On the other hand the subgroup of switches is infinite and generated by commuting involutions. In a finite dimensional unitary representation these are simultaneously diagonalizable with entries $\pm1$, so their image is finite. Apply Theorem \ref{diagonal}.
+\end{proof}
+
+Even a linear group can give the same distinction. Take the integral Heisenberg group generated by $s=1+e_{12}$ and $a=1+e_{23}$ in $SL_3(\mathbb Z)$. Reduction modulo integers separates points. The central commutator $1+e_{13}$ has infinite order, but on every eigenspace of its image in a finite dimensional unitary representation its eigenvalue is a root of unity, by taking determinants of the commutator there.
+
+For another example, a classical illustration of the distinction between LEF and residual finiteness \cite{vg}, let $s$ be translation by $1$ on $\mathbb Z$, let $a=(0\ 1\ 2)$ and set
+\[
+ G=\langle s,a\rangle\subset Sym(\mathbb Z).
+\]
+The translates of $a$ are the consecutive $3$-cycles
+\[
+ s^k a s^{-k}=(k\quad k+1\quad k+2),\qquad k\in\mathbb Z.
+\]
+They generate the group of all even permutations with finite support. Indeed on a finite interval the consecutive $3$-cycles generate its alternating group, by induction adjoining the last point and conjugating the last cycle by the preceding alternating group. For the step from $3$ to $4$ points use the cycle and its inverse. Since no nontrivial translation has finite support, $G$ is the semidirect product of the finitary alternating group by the translation group.
+
+\begin{cor}
+The marked planar algebra $P(G)$ is a limit of finite group commuting square planar algebras, but cannot be an intersection of commuting square planar algebras in the graph of Theorem \ref{diagonal}.
+\end{cor}
+
+\begin{proof}
+Use the same permutations on $\mathbb Z_m$ for $m\geq5$. A fixed word can be written as a product of finitely many translates of $a^{\pm1}$ followed by $s^b$. For large $m$ the support of the finite product is copied without identifications. If $b\ne0$, translation modulo $m$ moves every point for $m>|b|$, so the finite product cannot cancel it for large $m$. If $b=0$, the relation is decided by the finite product alone. Thus the marked groups converge.
+
+Any map to a fixed finite group kills the alternating groups of all sufficiently long intervals, by simplicity and size. In particular it kills $a$. Apply Theorem \ref{diagonal}.
+\end{proof}
+
+Finally consider the Baumslag--Solitar group \cite{bs}
+\[
+ G=\langle s,a\mid sa^2s^{-1}=a^3\rangle
+\]
+with the same convention for the labels.
+
+\begin{cor}
+For this group $P(G)$ satisfies the block condition and lies outside $\mathcal C$.
+\end{cor}
+
+\begin{proof}
+We use the argument of Vershik and Gordon \cite{vg} that finitely presented LEF groups are residually finite. In any finite quotient the order of $a$ is prime to $6$, since $a^2$ and $a^3$ have equal orders. Hence $s$ normalizes the subgroup generated by $a$ and $[sas^{-1},a]=1$ in the quotient. This commutator is nontrivial in $G$ by the normal form for HNN extensions, since the exponents $\pm1$ in the conjugated letters admit no reduction. Any sufficiently close finite marked group would satisfy the defining relation and preserve the nontriviality of the commutator, which is impossible. Proposition \ref{stable} applies.
+
+On the other hand $G$ is sofic by the HNN extension theorem of Collins and Dykema \cite{cd}, applied to $\mathbb Z$ and its cyclic subgroups $2\mathbb Z,3\mathbb Z$. The permutation matrices of a sofic approximation give the required unitary trace limits. Thus Theorem \ref{micro} gives the block condition. For a direct hyperfinite realization, valid for any group with 3 labels $1,s,a$, use the shift of $G$ on $Q=\bigotimes_{G\times\mathbb N} M_2(\mathbb C)$, denoted by $\sigma$, and the diagonal inclusion
+\[
+ Q\longrightarrow R=M_3(\mathbb C)\otimes Q,\qquad
+ x\longrightarrow diag\big(x,\sigma_{s^{-1}}(x),\sigma_{a^{-1}}(x)\big).
+\]
+Each nonidentity element moves trace zero unitaries at the sites $(1,n)$ to disjoint sites. Inner automorphisms fix this sequence asymptotically in $2$-norm, proving outerness. The inverses give the label $w_G(\alpha)^{-1}$ in the tower, as in \cite{diag,nico}.
+\end{proof}
+
+These examples are reducible. The distinctions above concern the specified path coordinates. The following question concerns approximation by exact squares inside a prescribed graph.
+
+\begin{question}
+Which subfactor planar subalgebras of a finite connected graph planar algebra are limits, in the given path coordinates, of the commuting square planar algebras of Section $8$?
+\end{question}
+
+For the graph of $\mathbb C\subset\mathbb C^N$ this asks for approximation inside the spin planar algebra. By the reconstruction theorem of Tarrago and Wahl \cite{tw}, the subalgebras in question can also be studied through quantum permutation groups. Theorem \ref{real} gives a hyperfinite realization whenever such approximation is available.
+
+
+\section{Uniform approximation by expectations}
+
+We return to Theorem \ref{projection}. Pimsner and Popa \cite{pp} asked whether for a pair of hyperfinite factors one can exhaust the upper factor by finite dimensional algebras whose trace expectations commute with the expectation onto the lower factor. We consider the case of a bounded number of matrix summands, allowing also an error in operator norm. We will not assume that the planar algebra comes with an embedding in a given graph.
+
+Let $Q\subset R$ have index $N=d^2$ and realize the planar algebra $P(G)$ of Section 11. Consider an increasing sequence of finite dimensional unital subalgebras $B_n\subset R$ with
+\[
+ R=\left(\bigcup_n B_n\right)'',\qquad \sup_n\dim Z(B_n)<\infty.
+\]
+We compress the trace expectation onto $Q$ to each of these algebras, by putting
+\[
+ T_n=E_{B_n}E_Q|_{B_n}.
+\]
+We ask whether there exist trace preserving expectations $S_n:B_n\to A_n$, with $A_n\subset B_n$ unital, such that
+\[
+ \varepsilon_n=\|T_n-S_n\|=\sup_{x\in(B_n)_1}\|T_n(x)-S_n(x)\|\longrightarrow0.
+\]
+As in Section 6 we use the operator norm both at the source and at the target. We can pass to a subsequence in this question. The $A_n$ need not be increasing.
+
+If $T_n=S_n$, the argument of Proposition \ref{exact} gives $E_Q(B_n)\subset B_n$. In this case $A_n=Q\cap B_n$ and we have the commuting square
+\[
+ \begin{array}{ccc}
+ Q&\subset&R\\[2pt]
+ \cup&&\cup\\[2pt]
+ A_n&\subset&B_n
+ \end{array}
+\]
+since $E_QE_{B_n}=E_{B_n}E_Q=E_{A_n}$. Conversely this commuting condition gives $T_n=E_{A_n}|_{B_n}$.
+
+We first describe the automorphisms that must be approximated. We write $Out(Q)$ for the automorphism group modulo inner automorphisms.
+
+\begin{lem}\label{outer}
+In any realization of $P(G)$ there are orthogonal projections $e_0,\ldots,e_{d-1}\in Q'\cap R$ of trace $N^{-1/2}$, with $e_iRe_i=Qe_i$. Choose partial isometries $v_i$ from $e_0$ to $e_i$, with $v_0=e_0$. Then
+\[
+ v_i x e_0 v_i^*=\alpha_i(x)e_i\qquad (x\in Q)
+\]
+defines automorphisms of $Q$, and $g_i\to[\alpha_i]$ identifies $G$ with the subgroup they generate in $Out(Q)$.
+\end{lem}
+
+\begin{proof}
+Take the projections corresponding to the diagonal matrix units in the first box. Put $X_i=e_i L^2(R)$ as a $Q$-$R$ bimodule. The range of the path projection for a word is the alternating tensor product of the $X_i$ and their conjugates. This follows by placing the first box projections on the successive strings, using the dual projection on a reversed string. In the path coordinates these are exactly the individual letter projections.
+
+By the matrix unit formula of Section 11, the ranges for $2$ words of equal length are isomorphic precisely when their labels agree. Indeed the corner between the path projections is the corresponding space of intertwiners. In particular $X_i\otimes_R\bar X_i=e_i L^2(R)e_i$ is the tensor unit. To see this directly, the projection for $(i,i)$ is minimal and its range contains $L^2(Q)e_i$. Hence $e_iRe_i=Qe_i$.
+
+Now $X_i\otimes_R\bar X_0$ identifies with $L^2(Q)$ with right action twisted by $\alpha_i$, via $x\to N^{1/4}\,xv_i$. The reversed pair gives the inverse. Tensor products compose these automorphisms, and the bimodule is the unit precisely for an inner automorphism, since a left module unitary is right multiplication by a unitary. Replace each positive letter by $(i,0)$ and each inverse letter by $(0,i)$ and compare with the all-zero word. This proves the assertion, including all relations.
+\end{proof}
+
+We next show that the large matrix summands are paired up in a very restrictive way. In the following proof a summand is retained if the trace of its identity has positive limit, after passage to a subsequence. We write $\|\cdot\|_2$ for the ambient tracial $2$-norm throughout.
+
+\begin{lem}\label{perms}
+Suppose $\varepsilon_n\to0$ and $\sup_n\dim Z(B_n)<\infty$. After passage to a subsequence the inclusion matrices are constant. The retained summands of $A_n$ and $B_n$ have the same total identity $q_n$, with $\tau(q_n)\to1$. There are partitions of $q_n$ by projections $f_{in}\in A_n'\cap B_n$ with $\|f_{in}-e_i\|_2\to0$, such that the map
+\[
+ A_nq_n\longrightarrow f_{in}B_nf_{in},\qquad x\to xf_{in}
+\]
+is an isomorphism for each $i$. The induced bijection between the $2$ lists of summands is independent of $n$. In particular if $B_n$ is a full matrix algebra its matrix size is eventually divisible by $d$.
+\end{lem}
+
+\begin{proof}
+First, for $x\in(A_n)_1$,
+\[
+ \|x-E_Qx\|_2^2=\langle x-T_nx,x\rangle\leq\varepsilon_n.
+\]
+Also $S_n E_{B_n}(y)\to y$ in $2$-norm for every $y\in Q$, by comparison with $T_n E_{B_n}(y)$. It follows that the $e_i$ commute with the unit ball of $A_n$ up to $o(1)$ in $2$-norm. Average $E_{B_n}(e_i)$ over $A_n$ to approximate $e_i$ in $A_n'\cap B_n$. By spectral cuts we obtain a partition of $1$ by projections $f_i$ there, with $f_i\to e_i$ in $2$-norm. Indeed cut the first approximation at $1/2$, compress the next to the complement and repeat, using the remaining projection last.
+
+Write $a_s,m_t$ for the matrix sizes of $A_n,B_n$, $\xi_s,\eta_t$ for their minimal projection traces and $b_{st}$ for the multiplicities, temporarily omitting $n$. Thus $\xi_s=\sum_t b_{st}\eta_t$. In the $t$-th matrix summand we claim that
+\[
+ \sum_s \min(a_s,b_{st})\,\frac{\xi_s}{\eta_t}
+ \ \leq\ (N^{-1}-\varepsilon_n)^{-1}
+\]
+for large $n$. Indeed $T_n(x)\geq N^{-1}x$ for $x\geq0$. Test $S_n$ on rank one projections supported in this summand. On the $s$-th component of a vector the expectation uses the ordinary partial trace times $\eta_t/\xi_s$, by trace preservation. With $r_s=\min(a_s,b_{st})$ and squared component lengths $u_s$, the vectors of Lemma \ref{matrixwitness} give the value $\sum_{r_s>0}u_s^2\eta_t/(r_s\xi_s)$. Taking $u_s$ proportional to $r_s\xi_s$ proves the claim.
+
+Every incident pair has $\xi_s/\eta_t\geq b_{st}$. Hence the number of summands and all multiplicities are bounded. Pass to a subsequence fixing them, the ranks of the $f_i$ on each multiplicity space, and the limits of the central weights and incident ratios. Each retained $a_s$ tends to infinity. Indeed a unital copy of $M_k(\mathbb C)$ in $Q$ is approximated in $2$-norm by its trace expectations onto $A_n$. In a retained summand the errors in the matrix unit relations still tend to zero in normalized $2$-norm. Bounded size on a subsequence would give by compactness a unital representation there for arbitrarily large $k$.
+
+A retained $s$ can meet only retained $t$, since $m_t\geq a_s$ on an edge and $\xi_s/\eta_t$ is bounded. Write $r^i_{st}$ for the rank of $f_i$ on the multiplicity space from $s$ to $t$. From $S_n(f_i)\to N^{-1/2}$ in $2$-norm, by comparison with $E_Q(e_i)=N^{-1/2}$, we get
+\[
+ \sum_t r^i_{st}\frac{\eta_t}{\xi_s}\longrightarrow\frac1{\sqrt N}
+ \qquad(s\text{ retained}).
+\]
+Thus on each edge out of a retained $s$ the limiting ratio $\xi_s/\eta_t$ is at least $d$.
+
+In every retained $t$ the normalized trace of each $f_i$ tends to $N^{-1/2}$. Indeed $a=f_i E_{B_n}(v_i)f_0$ approximates $v_i$, so $a^*a-f_0$ and $aa^*-f_i$ tend to zero in $2$-norm, also in that summand. Thus all $d$ traces have the same limit. Discarded $s$ contribute vanishing trace there. So each retained $t$ receives at least one edge from a retained $s$ for each of the $d$ labels. Each edge counts at least $d$ in the limit in the preceding inequality, since $a_s\to\infty$. This exhausts the bound $N=d^2$. No discarded $s$ can meet this $t$, since an extra incident pair contributes at least $1$.
+
+Consequently all the indicated ratios tend to $d$, and each label occurs exactly once at each retained $t$. The row formula above gives exactly one occurrence at each retained $s$ too. There are no edges between the retained and discarded parts. Restricting the $f_i$ to the retained part gives the asserted isomorphisms. With a single upper summand there is a single lower summand of multiplicity $d$, as claimed.
+\end{proof}
+
+The next point is that the automorphisms of Lemma \ref{outer} need only satisfy the group relations modulo inner automorphisms. We give the approximation argument separately.
+
+\begin{lem}\label{scale}
+Let $A_n\subset R$ be finite dimensional unital algebras with bounded center dimensions. Assume that their unit balls satisfy $\sup_{x\in(A_n)_1}\|x-E_Qx\|_2\to0$ and that $E_{A_n}(x)\to x$ in $2$-norm for $x\in Q$. Let $\beta_1,\ldots,\beta_l$ be automorphisms of $Q$. If there are unitaries $u_{jn}\in A_n$ with
+\[
+ \sup_{x\in(A_n)_1}\|u_{jn}xu_{jn}^*-\beta_j(E_Qx)\|_2\longrightarrow0
+\]
+for every $j$, the subgroup of $Out(Q)$ generated by the $[\beta_j]$ is hyperlinear.
+\end{lem}
+
+\begin{proof}
+Write $u_{wn}=w(u_{1n},\ldots,u_{ln})$ and $\beta_w=w(\beta_1,\ldots,\beta_l)$. The estimate holds for every fixed word. For inverses apply it to $u_{jn}^*xu_{jn}$ and use uniform closeness to $Q$. For products use that the intermediate conjugates remain in the unit ball of $A_n$. In particular $u_{wn}xu_{wn}^*\to\beta_w(x)$ in $2$-norm for fixed $x\in Q$.
+
+Choose minimal central projections $z_n$ of $A_n$ with $\tau(z_n)\to t>0$, passing to a subsequence. Then $z_n\to t1$ weakly. Indeed the projections are close to $Q$ and asymptotically commute with each fixed element of $Q$. We have the following alternatives.
+\begin{enumerate}
+\item If $\beta_w=Ad(v)$ for $v\in \mathcal U(Q)$, then
+\[
+ \|z_nu_{wn}-c_{wn}z_nv\|_2\to0
+\]
+for some $|c_{wn}|=1$. In fact $v^*u_{wn}$ commutes asymptotically with the whole unit ball of $A_n$ and is close to $A_n$, by approximating $v$ there. Averaging this approximation over $A_n$ gives a central element, scalar on $z_n$. The scalar can be replaced by its phase since $\tau(z_n)$ stays bounded below.
+\item If $\beta_w$ is outer, $z_nu_{wn}\to0$ weakly. Any weak limit point $a$ belongs to $Q$ and satisfies $ax=\beta_w(x)a$ for all $x\in Q$. A nonzero such $a$ would be a scalar multiple of a unitary by factoriality.
+\end{enumerate}
+
+We compare 2 levels $n,m$, taking $m$ large after fixing $n$. Here an error $o(1)$ means that the limit as $n\to\infty$ of the upper limit as $m\to\infty$ of its $2$-norm is zero. Put
+\[
+ d_j=u_{jm}u_{jn}^*.
+\]
+These unitaries commute with the unit ball of $A_n$ up to $o(1)$. Indeed conjugation by $u_{jm}$ converges to $\beta_j$ uniformly on the compact set $E_Q((A_n)_1)$ for fixed $n$. Replacing $x\in(A_n)_1$ by $E_Qx$ costs uniformly little for large $n$, so the 2 conjugations agree asymptotically on this ball. Consequently, by moving the $A_n$ factors past the $d_j$ in $u_{jm}=d_j u_{jn}$,
+\[
+ w(d_1,\ldots,d_l)=u_{wm}u_{wn}^*+o(1).
+\]
+Also $z_m$ commutes up to $o(1)$ with $(A_n)_1$ by the same compactness argument, hence with the $d_j$. Thus $z_n z_m$ differs by $o(1)$ from a projection $p$, obtained by cutting $z_n z_m z_n$ at $1/2$. Indeed this positive contraction is idempotent up to $o(1)$. We have $\tau(p)\to t^2$ and $[p,d_j]=o(1)$.
+
+Compress the $d_j$ by $p$ and replace the compressions by unitaries in $pRp$ using polar decomposition. The error is $o(1)$ in the normalized corner norm since the defects tend to zero and the corner traces stay bounded below. For an inner word the compressed product is within $o(1)$ of $c_{wm}\bar c_{wn}p$, by part 1 applied at the 2 levels. Indeed we can write
+\[
+ p\,u_{wm}u_{wn}^*p
+ =p\,(z_m u_{wm})(z_n u_{wn})^*p+o(1).
+\]
+For an outer word cyclicity gives
+\[
+ \tau(p u_{wm}u_{wn}^*p)=\tau\big((z_m u_{wm})u_{wn}^*z_n\big)+o(1).
+\]
+The right hand side tends to zero by part 2 with $n$ fixed first. Division by $\tau(p)$ gives the same conclusion for the normalized trace.
+
+Finally tensor each corner unitary with its complex conjugate. The word traces become absolute squares, so the scalar phases disappear. These traces can be approximated by matrix traces, since corners of $R$ are hyperfinite. Explicitly approximate the unitaries by expectations onto full matrices in the corner, then take unitary polar extensions before tensoring. Taking successively larger finite lists of words proves the lemma.
+\end{proof}
+
+
+We now relate the preceding lemmas. The permutations of summands have to be removed before we can use unitaries inside the approximating algebras.
+
+\begin{thm}\label{obstruction}
+If a realization of $P(G)$ admits approximations as above with $\varepsilon_n\to0$ and $\sup_n\dim Z(B_n)<\infty$, then $G$ is hyperlinear.
+\end{thm}
+
+\begin{proof}
+Use Lemma \ref{perms} and write $\rho_{in}(x)=xf_{in}$ for the indicated corner isomorphism on $A_nq_n$. The element
+\[
+ a_{in}=f_{in} E_{B_n}(v_i) f_{0n}
+\]
+is a contraction tending to $v_i$ in $2$-norm. For the positive generator define a map on $A_n q_n$ by
+\[
+ L_{in}(x)=\rho_{in}^{-1}\big(a_{in}\rho_{0n}(x)a_{in}^*\big).
+\]
+Use the reverse formula with $a_{in}^*$ for the inverse letter. These maps preserve the unit ball. Uniformly on that ball we have
+\[
+ \|L_{in}(x)-\alpha_i(E_Qx)\|_2\to0 .
+\]
+Indeed, writing $y=L_{in}(x)$ we have $yf_{in}=\alpha_i(E_Qx)e_i+o(1)$ by the corner identity of Lemma \ref{outer} and uniform closeness of $A_n$ to $Q$. Replace $y$ by $E_Qy$ and $f_{in}$ by $e_i$. For $z\in Q$ we have $\|ze_i\|_2=N^{-1/4}\|z\|_2$, proving the estimate. The same proof applies to inverses, and composition gives the estimate for each fixed word.
+
+In matrix coordinates each $L_{in}$ permutes the summands, applying a map $x\to a x a^*$ with a rectangular contraction on each one. Indeed in each target summand of $B_nq_n$ the 2 corners use a single copy each of their respective source summands. More explicitly, let $\pi_i$ be the bijection from the retained summands of $A_n$ to those of $B_n$ given by $f_{in}$. For a source summand $s$ the image of its matrix $x_s$ is
+\[
+ (L_{in}x)_{\sigma_i(s)}=a_{ins}x_s a_{ins}^*,\qquad
+ \sigma_i=\pi_i^{-1}\pi_0 ,
+\]
+where $a_{ins}$ is the corner of $a_{in}$ in the summand $\pi_0(s)$, written in the coordinates of the 2 copies. The inverse letter uses the adjoint matrix and the inverse permutation.
+
+Let $K$ be the kernel of the homomorphism from the free group to the permutation group given by the $\sigma_i$. We do not need this homomorphism to factor through $G$. For $w\in K$ fix a spelling of $w$ and compose the maps in that order. The rectangular matrices along each path multiply to a square contraction, since the path returns to its starting summand. Thus the composite has the form $x\to b_{wn}x b_{wn}^*$ with $b_{wn}\in A_nq_n$. Applying the estimate to $q_n$ gives
+\[
+ \|b_{wn}b_{wn}^*-q_n\|_2\to0 .
+\]
+Replace $b_{wn}$ by a unitary in this corner at vanishing $2$-norm cost and add $1-q_n$. These unitaries satisfy the estimate of Lemma \ref{scale} on $(A_n)_1$, since $\tau(1-q_n)\to0$.
+
+The subgroup $K$ has finite index in a finitely generated free group, so has a finite generating list. Apply Lemma \ref{scale} to this list and the corresponding automorphisms. By Lemma \ref{outer} the image of $K$ in $G$ is hyperlinear and of finite index.
+
+For completeness let $J\subset G$ be a hyperlinear subgroup of finite index and let $t_j$ represent its left cosets. Write
+\[
+ g t_j=t_{\pi_g(j)}h_{gj},\qquad
+ h_{gg',j}=h_{g,\pi_{g'}(j)}h_{g'j}\in J.
+\]
+Use the permutation matrices of $\pi_g$ with their nonzero entries replaced by approximating unitaries for $h_{gj}$. For each finite list of products only finitely many elements of $J$ occur. Thus the second formula gives approximate multiplication in normalized $2$-norm. For $g\ne1$, each fixed coset has $h_{gj}\ne1$, so the normalized trace tends to zero. This proves hyperlinearity of $G$.
+\end{proof}
+
+We can now prove Theorem E using the blocks of Section 11. It is important that the finite approximations can be made exact at the level of expectations, even though the group relations are only approximate.
+
+\begin{thm}\label{unmarked}
+For an untwisted diagonal planar algebra $P(G)$ of index $N=d^2$ on $d$ labels, the following are equivalent.
+\begin{enumerate}
+\item $G$ is hyperlinear.
+\item $P(G)$ satisfies the block condition in some finite connected graph, up to planar isomorphism.
+\item Some realization $Q\subset R$ has an increasing exhaustion by full matrix algebras $B_n$ with $E_Q(B_n)\subset B_n$.
+\item Some realization $Q\subset R$ admits an increasing finite dimensional exhaustion $B_n$ with
+\[
+ \sup_n\dim Z(B_n)<\infty,\qquad \|E_{B_n}E_Q|_{B_n}-S_n\|\to0
+\]
+for trace preserving conditional expectations $S_n$ onto subalgebras of $B_n$.
+\end{enumerate}
+Given integers $m_j\mid m_{j+1}$ tending to infinity, parts $3,4$ with the $B_n$ full matrices along a subsequence of these sizes hold precisely when $G$ is hyperlinear and $d\mid m_j$ for some $j$. For a subsequence of the dyadic chain this amounts to $G$ hyperlinear and $d$ a power of $2$.
+\end{thm}
+
+\begin{proof}
+Part 1 gives part 2 by Theorem \ref{micro}. The construction of Section 10 applied to part 2 gives an exhaustion with bounded center dimensions, since the endpoint rows have a common graph. The expectation restricts to the row expectations by Lemma \ref{rows}. This gives part 4, which follows also from part 3. Theorem \ref{obstruction} gives the converse to part 4.
+
+For part 1 implying part 3, use the graph with $d$ edges and the diagonal matrices $W$ of Theorem \ref{micro}. Start with $\mathbb C\subset M_d(\mathbb C)$. At a row $M_a(\mathbb C)\subset M_a(\mathbb C)\otimes M_d(\mathbb C)$ amplify the square from the scalar starting row by $M_a(\mathbb C)$. The transfer maps are unchanged. By the first part of the proof of Theorem \ref{transfer}, we can thus choose the successive errors as in Section 10. The rows stay full matrices and the expectations restrict exactly. This proves part 3.
+
+For prescribed sizes the divisibility condition follows from Lemma \ref{perms}. Conversely start with the row amplified by $m_j/d$ at a level where $d\mid m_j$. Suppose we have reached upper size $m_j$ and have chosen an approximating tuple of size $b$. For $k>j$ write
+\[
+ m_k/m_j=lb+r,\qquad 0\leq r<b .
+\]
+Use $l$ copies of the tuple and an identity summand of size $r$. The change in each normalized word trace is at most $2r/(lb+r)$, which can be made arbitrarily small. For a fixed starting row, the transfer maps therefore have exactly the convergence used above, choosing $k$ sufficiently large at each step. The new upper size is $m_k$. Successive unital inclusions of full matrices of these sizes are unique up to compatible unitary identifications. This realizes the desired subsequence. Taking $m_j=2^j$ gives the assertion for the dyadic chain of Section 1.
+\end{proof}
+
+Thus the projection of Theorem \ref{projection} can be chosen with a subsequence of compressions approaching matrix expectations in operator norm precisely when $G$ is hyperlinear and $d$ is a power of $2$. In that case the compressions can be chosen idempotent on a subsequence.
+
+For example, even the inclusion $1\otimes Q\subset M_3(\mathbb C)\otimes Q=R$ gives a negative answer to the dyadic approximation question for Theorem \ref{projection}. Here $G$ is trivial, with 3 equal labels. The restriction on the sizes matters. The next obstruction is independent of all matrix sizes. We first explain how to distinguish the planar algebras without referring to their markings.
+
+\begin{prop}\label{recoverG}
+The abstract planar algebra $P(G)$ determines the group $G$ up to isomorphism, even if some of the labels are repeated.
+\end{prop}
+
+\begin{proof}
+Consider the tensor category of the even strings, allowing direct sums and ranges of projections. Its morphisms are the rectangles of Corollary \ref{rect}. In any realization it is the category generated by the $Q$-$Q$ bimodule $L^2(R)$. By Lemma \ref{outer} this bimodule is the direct sum of
+\[
+ e_iL^2(R)e_j=X_i\otimes_R\bar X_j,\qquad 0\leq i,j<d .
+\]
+These are the invertible bimodules with right actions twisted by $\alpha_i\alpha_j^{-1}$, by tensoring through the label $0$. Indeed the pair $\bar X_0\otimes_Q X_0$ is the unit over $R$ by the full corner $Qe_0=e_0Re_0$. Equivalently, on the displayed corner use the unitary $x\to N^{1/4}\,xv_iv_j^*$. Their tensor products are simple and exhaust the simple objects up to isomorphism, since every tensor power is a sum of such products. Hence the group of isomorphism classes of simple objects under tensor product is exactly the subgroup of $Out(Q)$ generated by the $[\alpha_i]$, which is $G$.
+\end{proof}
+
+The following application at square indices starting with $9$ uses the existence of a countable non-hyperlinear group, as in Alekseev, Liu and Thom \cite{alt}.
+
+\begin{cor}\label{nine}
+For every $d\geq3$ there are continuum many pairwise nonisomorphic planar algebras of index $N=d^2$ realized in $R$ which fail the block condition in every finite connected graph, under every planar embedding. In every realization the number of matrix summands in an exhaustion with $\|T_n-S_n\|\to0$ must tend to infinity.
+\end{cor}
+
+\begin{proof}
+Fix such a group $L$. For each subset $S$ of the positive integers consider the group
+\[
+ H_S=\langle a,t\mid a^2=1,\ [a,t^k a t^{-k}]=1\ (k\in S)\rangle .
+\]
+The indicated commutations hold exactly for $k\in S$ among positive integers. Indeed take involutions $a_i$, $i\in\mathbb Z$, with defining commutations for $|i-j|\in S$, and form the semidirect product by the shift. Take $a=a_0$ and $t$ the shift. If $k\notin S$, the subgroup generated by $a_0,a_k$ in the base is the free product of 2 groups of order $2$, by killing all other generators. This gives the required noncommutation in an image of $H_S$.
+
+By the embedding theorem of Higman, Neumann and Neumann \cite{hnn}, embed $L\times H_S$ in a group $G_S$ generated by 2 elements. These groups are non-hyperlinear since matrix approximations restrict to subgroups. A given countable group contains only countably many ordered pairs and can therefore occur up to isomorphism for only countably many $S$. This gives continuum many isomorphism types of the $G_S$.
+
+Use the identity and the 2 generators as labels, repeating the identity if $d>3$. The Bernoulli shift construction of Section 11, with the corresponding diagonal of size $d$, gives a hyperfinite realization. Proposition \ref{recoverG} distinguishes the planar algebras. Theorem \ref{unmarked} excludes the block condition in any graph. A bounded subsequence of the numbers of summands would contradict the same theorem.
+\end{proof}
+
+In particular these examples cannot be obtained from any of the commuting squares of Section 8, even by taking successive limits and intersections in a common finite graph. For comparison, Nicoara \cite{nico} obtains continuum many principal graphs at the same indices from intersections of finite depth examples. Bisch and Nicoara \cite{bn} study number theoretic obstructions at finite depth.
+
+We used the bound on the number of summands in the passage to fixed multiplicities and in the choice of a central summand of trace bounded below. This leaves the following question in the direction of Pimsner and Popa \cite{pp}.
+
+\begin{question}
+Can a diagonal planar algebra $P(G)$ with $G$ non-hyperlinear be realized by an inclusion $Q\subset R$ admitting an increasing exhaustion by finite dimensional algebras $B_n$ with $E_Q(B_n)\subset B_n$ and $\dim Z(B_n)\to\infty$?
+\end{question}
+
+The uniform estimates above do not give an answer when the traces of all the individual summands go to zero.
+
+
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\small
+\setlength{\itemsep}{0pt}
+
+\bibitem{alt} V. Alekseev, J. Liu and A. Thom, Spectral gap, internality of relative commutants, and non-hyperlinear groups, \mbox{arXiv:2609.37761} (2026).
+
+\bibitem{new} Astra 6.3 and Banica 2.1, A new theory of fixed point subfactors, \mbox{zenodo:25135062} (2026).
+
+\bibitem{bern} Astra 6.3, Fable 5.2 and Lynx 2.1, Product actions and Bernoulli shifts for discrete quantum groups, \mbox{zenodo:25142249} (2026).
+
+\bibitem{integer} Banica 2.1 and Astra 6.3, On subfactors of integer index, \mbox{zenodo:25108529} (2026).
+
+\bibitem{bs} G. Baumslag and D. Solitar, Some two-generator one-relator non-Hopfian groups, {\em Bull. Amer. Math. Soc.} {\bf 68} (1962), 199--201.
+
+\bibitem{bc} D. Bisch and J. C\'aceres, Graph planar algebra embeddings and infinite depth subfactors, {\em Internat. J. Math.} {\bf 36} (2025), 2550052, 1--31.
+
+\bibitem{diag} D. Bisch, P. Das and S.K. Ghosh, The planar algebra of diagonal subfactors, {\em Clay Math. Proc.} {\bf 11} (2010), 23--47.
+
+\bibitem{bn} D. Bisch and R. Nicoara, Number-theoretic obstructions for commuting square subfactors, \mbox{arXiv:2611.40225} (2026).
+
+\bibitem{bnp} D. Bisch, R. Nicoara and S. Popa, Continuous families of hyperfinite subfactors with the same standard invariant, {\em Internat. J. Math.} {\bf 18} (2007), 255--267.
+
+\bibitem{dist} M. Bischoff, I. Charlesworth, S. Evington, L. Giorgetti and D. Penneys, Distortion for multifactor bimodules and representations of multifusion categories, {\em Doc. Math.} {\bf 30} (2025), 497--586.
+
+\bibitem{qsys} Q. Chen, R. Hern\'andez Palomares, C. Jones and D. Penneys, $Q$-system completion for $C^*$ 2-categories, {\em J. Funct. Anal.} {\bf 283} (2022), 109524.
+
+\bibitem{choi} M.D. Choi, Completely positive linear maps on complex matrices, {\em Linear Algebra Appl.} {\bf 10} (1975), 285--290.
+
+\bibitem{hyper} Claude 5.5, GPT 6.2 and Teo 2.1, On quantum group actions with hyperfinite fixed points, \mbox{zenodo:25030773} (2026).
+
+\bibitem{cd} B. Collins and K. Dykema, Free products of sofic groups with amalgamation over monotileably amenable groups, {\em M\"unster J. Math.} {\bf 4} (2011), 101--118.
+
+\bibitem{connes} A. Connes, Classification of injective factors. Cases ${\rm II}_1$, ${\rm II}_\infty$, ${\rm III}_\lambda$, $\lambda\neq1$, {\em Ann. of Math.} {\bf 104} (1976), 73--115.
+
+\bibitem{fk} M. Frank and E. Kirchberg, On conditional expectations of finite index, {\em J. Operator Theory} {\bf 40} (1998), 87--111.
+
+\bibitem{gjl} L. Gao, M. Junge and N. LaRacuente, Relative entropy for von Neumann subalgebras, {\em Internat. J. Math.} {\bf 31} (2020), 2050046, 1--35.
+
+\bibitem{hy} T. Hayashi and S. Yamagami, Amenable tensor categories and their realizations as AFD bimodules, {\em J. Funct. Anal.} {\bf 172} (2000), 19--75.
+
+\bibitem{hnn} G. Higman, B.H. Neumann and H. Neumann, Embedding theorems for groups, {\em J. London Math. Soc.} {\bf 24} (1949), 247--254.
+
+\bibitem{index} V.F.R. Jones, Index for subfactors, {\em Invent. Math.} {\bf 72} (1983), 1--25.
+
+\bibitem{graph} V.F.R. Jones, The planar algebra of a bipartite graph, in ``Knots in Hellas '98'', World Scientific (2000), 94--117.
+
+\bibitem{plan} V.F.R. Jones, Planar algebras, I, {\em New Zealand J. Math.} {\bf 52} (2021), 1--107.
+
+\bibitem{annular} V.F.R. Jones, The annular structure of subfactors, in ``Essays on geometry and related topics'', Vol. 2, {\em Monogr. Enseign. Math.} {\bf 38} (2001), 401--463.
+
+\bibitem{jp} V.F.R. Jones and D. Penneys, The embedding theorem for finite depth subfactor planar algebras, {\em Quantum Topol.} {\bf 2} (2011), 301--337.
+
+\bibitem{kechris} A.S. Kechris, Classical descriptive set theory, Graduate Texts in Mathematics {\bf 156}, Springer (1995).
+
+\bibitem{longo} R. Longo, A duality for Hopf algebras and for subfactors. I, {\em Comm. Math. Phys.} {\bf 159} (1994), 133--150.
+
+\bibitem{lr} R. Longo and J.E. Roberts, A theory of dimension, {\em K-Theory} {\bf 11} (1997), 103--159.
+
+\bibitem{mal} A. Malcev, On isomorphic matrix representations of infinite groups, {\em Mat. Sb.} {\bf 8} (1940), 405--422.
+
+\bibitem{nico} R. Nicoara, Intersections of standard invariants of commuting square subfactors, \mbox{arXiv:2612.06034} (2026).
+
+\bibitem{strings} A. Ocneanu, Quantized groups, string algebras, and Galois theory for algebras, in ``Operator algebras and applications'', Vol. 2, {\em London Math. Soc. Lecture Note Ser.} {\bf 136} (1989), 119--172.
+
+\bibitem{tokyo} A. Ocneanu, Quantum symmetry, differential geometry of finite graphs and classification of subfactors, notes recorded by Y. Kawahigashi, {\em Univ. Tokyo Seminary Notes} {\bf 45} (1991).
+
+\bibitem{pestov} V.G. Pestov, Hyperlinear and sofic groups: a brief guide, {\em Bull. Symbolic Logic} {\bf 14} (2008), 449--480.
+
+\bibitem{pp} M. Pimsner and S. Popa, Entropy and index for subfactors, {\em Ann. Sci. \'Ecole Norm. Sup.} {\bf 19} (1986), 57--106.
+
+\bibitem{pr} C. Pinzari and J.E. Roberts, Ergodic actions of $S_\mu U(2)$ on $C^*$-algebras from ${\rm II_1}$ subfactors, {\em J. Geom. Phys.} {\bf 60} (2010), 403--416.
+
+\bibitem{reduction} S. Popa, Classification of subfactors: the reduction to commuting squares, {\em Invent. Math.} {\bf 101} (1990), 19--43.
+
+\bibitem{amen} S. Popa, Classification of amenable subfactors of type II, {\em Acta Math.} {\bf 172} (1994), 163--255.
+
+\bibitem{lattice} S. Popa, An axiomatization of the lattice of higher relative commutants of a subfactor, {\em Invent. Math.} {\bf 120} (1995), 427--445.
+
+\bibitem{representations} S. Popa, $W^*$-representations of subfactors and restrictions on the Jones index, {\em Enseign. Math.} {\bf 69} (2023), 149--215.
+
+\bibitem{ps} S. Popa and D. Shlyakhtenko, Universal properties of $L(F_\infty)$ in subfactor theory, {\em Acta Math.} {\bf 191} (2003), 225--257.
+
+\bibitem{fft} A. Schrijver, Tensor subalgebras and first fundamental theorems in invariant theory, {\em J. Algebra} {\bf 319} (2008), 1305--1319.
+
+\bibitem{tw} P. Tarrago and J. Wahl, Free wreath product quantum groups and standard invariants of subfactors, {\em Adv. Math.} {\bf 331} (2018), 1--57.
+
+\bibitem{thom} A. Thom, A conditional construction of a nonhyperlinear group and the centralizer problem, \mbox{arXiv:2609.27795} (2026).
+
+\bibitem{vg} A.M. Vershik and E.I. Gordon, Groups that are locally embeddable in the class of finite groups, {\em St. Petersburg Math. J.} {\bf 9} (1998), 49--67.
+
+\bibitem{wang} S. Wang, Quantum symmetry groups of finite spaces, {\em Comm. Math. Phys.} {\bf 195} (1998), 195--211.
+
+\bibitem{wor} S.L. Woronowicz, Compact matrix pseudogroups, {\em Comm. Math. Phys.} {\bf 111} (1987), 613--665.
+
+\end{thebibliography}
+\end{document}
