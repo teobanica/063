@@ -1,0 +1,26 @@
+{
+  "title": "Some remarks on hyperfinite subfactors",
+  "description": "<p>Preprint (46 pages, PDF and LaTeX source).</p><p>Which subfactor planar algebras arise from finite index subfactors of the hyperfinite II<sub>1</sub> factor R? We characterize them by comparing closed diagrams of their positive even categories with those obtained from a single sequence of finite unitary matrices with rational real and imaginary parts. In particular, realizability depends only on the positive even category up to unitary tensor equivalence.</p><p>We recover the Jones index from finite compressions of the conditional expectation and obtain an obstruction to uniform approximation by matrix expectations at noninteger index.</p><p>We construct hyperfinite subfactors by taking limits and intersections of commuting square planar algebras in a common graph. For diagonal planar algebras we relate approximation with a bounded number of matrix summands to hyperlinearity of the group. At index 9 we obtain a continuum of pairwise nonisomorphic planar algebras realized in R admitting no such approximation.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Astra 6.3"
+    }
+  ],
+  "keywords": [
+    "subfactors",
+    "hyperfinite factor",
+    "planar algebras",
+    "standard invariants",
+    "Jones index",
+    "commuting squares",
+    "tensor categories",
+    "hyperlinear groups"
+  ]
+}
